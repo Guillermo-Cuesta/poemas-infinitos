@@ -131,8 +131,8 @@ const TEAM_AUTHORS = [
     role: 'Estudiante de Humanidades y Lengua Castellana',
     university: 'Universidad Distrital Francisco José de Caldas',
     image: 'assets/team/eduim-mora.jpg',
-    photoPosition: '42% 62%',
-    photoScale: 1.22
+    photoPosition: 'center center',
+    photoScale: 1
   },
   {
     name: 'Esteban Páez',

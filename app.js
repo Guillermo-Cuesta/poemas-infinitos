@@ -152,39 +152,8 @@ const TEAM_AUTHORS = [
   }
 ];
 
-const COMMUNITY_STORAGE_KEY = 'poemas_infinitos_comunidad_v1';
-const DEFAULT_COMMUNITY_POEMS = [
-  {
-    title: 'Mapa de lluvia',
-    author: 'Anónimo',
-    body: 'Si cambias el primer verso de lugar,\nla calle vuelve a empezar desde tu nombre.'
-  },
-  {
-    title: 'Espejo de bolsillo',
-    author: 'Camila V.',
-    body: 'Guardé un reloj sin agujas\npara no medir la distancia entre tus pasos.'
-  },
-  {
-    title: 'Ventana abierta',
-    author: 'Anónimo',
-    body: 'El pájaro no temía al cielo;\ntemía olvidar el ruido de su propia rama.'
-  },
-  {
-    title: 'La séptima noche',
-    author: 'Mateo R.',
-    body: 'Alguien dejó un libro abierto bajo el farol\ny cada lector le inventó un final distinto.'
-  },
-  {
-    title: 'Silencio compartido',
-    author: 'Valentina G.',
-    body: 'Conversar con el silencio también es escribir\ncon la tinta invisible de la memoria.'
-  },
-  {
-    title: 'Semilla de verso',
-    author: 'Anónimo',
-    body: 'Entre las piedras de la ciudad\nsiempre florece una palabra inesperada.'
-  }
-];
+const COMMUNITY_API_URL = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a233ed5a5a4680';
+const COMMUNITY_STORAGE_KEY = 'poemas_infinitos_comunidad_v2';
 
 /* Experimental branching tree data (4 levels) */
 const TREE_LEVELS = [
@@ -340,8 +309,11 @@ const els = {
   poemBodyInput: document.getElementById('poem-body-input'),
   communityCountBadge: document.getElementById('community-count-badge'),
   communityList: document.getElementById('community-list'),
+  communityEmpty: document.getElementById('community-empty'),
   communityMoreWrap: document.getElementById('community-more-wrap'),
   btnCommunityToggle: document.getElementById('btn-community-toggle'),
+  btnCommunityRefresh: document.getElementById('btn-community-refresh'),
+  btnCommunitySubmit: document.getElementById('btn-community-submit'),
   authorsGrid: document.getElementById('authors-grid'),
   youtubeGrid: document.getElementById('youtube-grid'),
   teamGrid: document.getElementById('team-grid'),
@@ -923,31 +895,89 @@ function renderReferences() {
 }
 
 /* ==========================================================================
-   Poemas de la comunidad (Máximo 5 visibles + Ver más)
+   Poemas de la comunidad (Compartidos en línea · Máximo 5 visibles + Ver más)
    ========================================================================== */
 
-function loadCommunityPoems() {
+function saveLocalCommunityCache(poems) {
   try {
-    const saved = localStorage.getItem(COMMUNITY_STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        state.communityPoems = parsed;
-        return;
-      }
-    }
-  } catch {
-    // Ignore storage errors and fall back to defaults
-  }
-  state.communityPoems = [...DEFAULT_COMMUNITY_POEMS];
-}
-
-function saveCommunityPoems() {
-  try {
-    localStorage.setItem(COMMUNITY_STORAGE_KEY, JSON.stringify(state.communityPoems));
+    localStorage.setItem(COMMUNITY_STORAGE_KEY, JSON.stringify(poems));
   } catch {
     // Ignore storage errors
   }
+}
+
+async function fetchRemoteCommunityPoems({ silent = true } = {}) {
+  try {
+    const resp = await fetch(COMMUNITY_API_URL, { cache: 'no-store' });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const json = await resp.json();
+    const remotePoems = Array.isArray(json?.data?.poems) ? json.data.poems : [];
+    state.communityPoems = remotePoems;
+    saveLocalCommunityCache(remotePoems);
+    renderCommunityPoems();
+    if (!silent) showToast('Poemas de la comunidad actualizados.');
+  } catch {
+    // Fall back to local cache if offline
+    try {
+      const cached = localStorage.getItem(COMMUNITY_STORAGE_KEY);
+      state.communityPoems = cached ? JSON.parse(cached) : [];
+    } catch {
+      state.communityPoems = [];
+    }
+    renderCommunityPoems();
+    if (!silent) showToast('No se pudo conectar para actualizar.');
+  }
+}
+
+async function publishCommunityPoem(newPoem) {
+  // Fetch latest remote list first so we don't overwrite concurrent submissions
+  let currentList = [...state.communityPoems];
+  try {
+    const getResp = await fetch(COMMUNITY_API_URL, { cache: 'no-store' });
+    if (getResp.ok) {
+      const json = await getResp.json();
+      if (Array.isArray(json?.data?.poems)) {
+        currentList = json.data.poems;
+      }
+    }
+  } catch {
+    // Continue with local state if GET fails
+  }
+
+  const updatedList = [newPoem, ...currentList];
+
+  const putResp = await fetch(COMMUNITY_API_URL, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: 'poemas-infinitos-comunidad',
+      data: { poems: updatedList }
+    })
+  });
+
+  if (!putResp.ok) {
+    throw new Error(`HTTP ${putResp.status}`);
+  }
+
+  state.communityPoems = updatedList;
+  saveLocalCommunityCache(updatedList);
+  renderCommunityPoems();
+}
+
+function loadCommunityPoems() {
+  try {
+    const cached = localStorage.getItem(COMMUNITY_STORAGE_KEY);
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      if (Array.isArray(parsed)) {
+        state.communityPoems = parsed;
+      }
+    }
+  } catch {
+    state.communityPoems = [];
+  }
+  renderCommunityPoems();
+  fetchRemoteCommunityPoems({ silent: true });
 }
 
 function renderCommunityPoems() {
@@ -958,6 +988,7 @@ function renderCommunityPoems() {
     : state.communityPoems.slice(0, maxVisible);
 
   els.communityCountBadge.textContent = `${total} ${total === 1 ? 'poema' : 'poemas'}`;
+  els.communityEmpty.hidden = total > 0;
   els.communityList.innerHTML = '';
 
   visibleItems.forEach((item) => {
@@ -1165,7 +1196,7 @@ function init() {
     }
   });
 
-  els.communityForm.addEventListener('submit', (e) => {
+  els.communityForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const body = els.poemBodyInput.value.trim();
     if (!body) return;
@@ -1174,13 +1205,30 @@ function init() {
     const isAnon = els.poemAnonCheckbox.checked;
     const author = isAnon ? 'Anónimo' : (els.poemAuthorInput.value.trim() || 'Anónimo');
 
-    state.communityPoems.unshift({ title, author, body });
-    saveCommunityPoems();
-    renderCommunityPoems();
+    els.btnCommunitySubmit.disabled = true;
+    els.btnCommunitySubmit.textContent = 'Publicando...';
 
-    els.communityForm.reset();
-    els.poemAuthorInput.disabled = false;
-    showToast('Tu poema fue publicado en la comunidad.');
+    try {
+      await publishCommunityPoem({
+        id: Date.now(),
+        title,
+        author,
+        body,
+        createdAt: new Date().toISOString()
+      });
+      els.communityForm.reset();
+      els.poemAuthorInput.disabled = false;
+      showToast('Tu poema fue publicado y ya es visible para todos.');
+    } catch {
+      showToast('No se pudo publicar en línea. Intenta nuevamente.');
+    } finally {
+      els.btnCommunitySubmit.disabled = false;
+      els.btnCommunitySubmit.textContent = 'Publicar poema';
+    }
+  });
+
+  els.btnCommunityRefresh.addEventListener('click', () => {
+    fetchRemoteCommunityPoems({ silent: false });
   });
 
   els.btnCommunityToggle.addEventListener('click', () => {

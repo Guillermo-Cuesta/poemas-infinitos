@@ -1762,6 +1762,12 @@ body {
   font-size: 1.55rem;
 }
 
+.community-feed-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .community-list {
   display: grid;
   gap: 1rem;

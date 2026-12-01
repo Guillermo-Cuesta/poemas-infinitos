@@ -410,16 +410,22 @@
               <textarea id="poem-body-input" rows="5" required maxlength="800" placeholder="Escribe aquí tus versos..."></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary">Publicar poema</button>
-            <p class="form-note">Los poemas que publiques se guardan en este navegador y aparecen al instante en la lista.</p>
+            <button type="submit" id="btn-community-submit" class="btn btn-primary">Publicar poema</button>
+            <p class="form-note">Los poemas que publiques se comparten en línea para que cualquier visitante pueda leerlos.</p>
           </form>
 
           <div class="community-feed-wrap">
             <div class="community-feed-header">
               <h3>Poemas compartidos</h3>
-              <span id="community-count-badge" class="audio-source-tag">0 poemas</span>
+              <div class="community-feed-actions">
+                <button id="btn-community-refresh" type="button" class="btn btn-ghost btn-sm" title="Actualizar poemas">↻</button>
+                <span id="community-count-badge" class="audio-source-tag">0 poemas</span>
+              </div>
             </div>
             <div id="community-list" class="community-list"></div>
+            <p id="community-empty" class="tree-empty-hint" hidden>
+              Aún no hay poemas publicados. ¡Sé el primero en compartir tus versos!
+            </p>
             <div id="community-more-wrap" class="community-more-wrap" hidden>
               <button id="btn-community-toggle" type="button" class="btn btn-secondary">Ver más</button>
             </div>

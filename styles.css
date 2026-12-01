@@ -1579,6 +1579,38 @@ body {
   color: var(--text-muted);
 }
 
+.legal-notice {
+  margin-top: 1.75rem;
+  padding-top: 1.35rem;
+  border-top: 1px dashed var(--border-dashed);
+}
+
+.legal-badge {
+  display: inline-block;
+  margin: 0 0 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-gold);
+  background: var(--accent-gold-soft);
+  border: 1px solid var(--accent-gold-border);
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+}
+
+.legal-text {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 90ch;
+}
+
+.legal-text a {
+  color: var(--accent-gold);
+}
+
 .toast {
   position: fixed;
   bottom: 1.25rem;

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poemas infinitos — Un poema, infinitas posibilidades</title>
+  <meta name="description" content="Un espacio literario interactivo donde cada verso es una posibilidad y no existe un único orden de lectura." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient grain & orbital background -->
+  <div class="ambient-grain" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Poemas infinitos</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#manifiesto">Manifiesto</a>
+        <a href="#la-ciudad">La ciudad también sabe perderse</a>
+        <a href="#el-otro-lado">El otro lado del espejo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Portada Oficial -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <img
+          src="assets/portada.png"
+          alt="Portada oficial de Poemas infinitos: lector nocturno frente a una puerta abierta hacia un cielo estrellado"
+          class="hero-image"
+        />
+        <div class="hero-overlay" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="eyebrow">Proyecto poético interactivo</p>
+        <h1 id="hero-title" class="hero-title">Poemas infinitos</h1>
+        <p class="hero-subtitle">Un poema, infinitas posibilidades</p>
+        <p class="hero-thesis">«No existe un único orden.»</p>
+        <div class="hero-actions">
+          <a href="#la-ciudad" class="btn btn-primary">Explorar «La ciudad también sabe perderse»</a>
+          <a href="#el-otro-lado" class="btn btn-secondary">Escuchar «El otro lado del espejo»</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manifiesto / Descripción -->
+    <section id="manifiesto" class="section manifesto-section">
+      <div class="container manifesto-grid">
+        <div class="manifesto-label">
+          <span class="section-index">00</span>
+          <h2>Sobre el proyecto</h2>
+        </div>
+        <div class="manifesto-body">
+          <p class="lead">
+            La poesía no tiene un único camino ni una forma definitiva de existir. En este espacio, cada verso es una posibilidad y cada lector puede convertirse en creador.
+          </p>
+          <p>
+            Te invitamos a explorar, compartir y transformar poemas a través de diferentes rutas de lectura y escritura, donde un verso puede ocupar el inicio, el medio o el final de una composición, dando lugar a nuevas interpretaciones, sentidos y emociones.
+          </p>
+          <p>
+            Aquí podrás descubrir cómo un mismo texto cambia al reordenar sus fragmentos y escuchar distintas versiones sonoras que muestran cómo puede abordarse una obra poética. Cada aporte se convierte en una pieza que puede combinarse con otras, abriendo caminos inesperados para construir nuevas composiciones.
+          </p>
+          <blockquote class="manifesto-quote">
+            No existe un único orden.
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- POEMA 1: La ciudad también sabe perderse (Generador combinatorio) -->
+    <section id="la-ciudad" class="section poem-section poem-generative">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">01 · Poema combinatorio</span>
+            <h2 class="section-title">La ciudad también sabe perderse</h2>
+            <p class="section-desc">
+              Ocho fragmentos que pueden leerse en <strong>40.320</strong> órdenes posibles. Genera una nueva ruta aleatoria, prueba los ejemplos de lectura, o reordena los versos manualmente para descubrir un nuevo sentido.
+            </p>
+          </div>
+          <div class="order-badge-box" aria-live="polite">
+            <span class="order-badge-label">Orden de lectura actual</span>
+            <code id="current-order-code" class="order-code">1 · 2 · 3 · 4 · 5 · 6 · 7 · 8</code>
+          </div>
+        </div>
+
+        <!-- Controls Toolbar -->
+        <div class="generator-toolbar" role="region" aria-label="Controles del generador de lectura">
+          <div class="toolbar-primary">
+            <button id="btn-shuffle" class="btn btn-primary" type="button">
+              <span class="btn-icon" aria-hidden="true">↻</span>
+              Generar nueva combinación
+            </button>
+            <button id="btn-copy-poem" class="btn btn-ghost" type="button">
+              Copiar poema
+            </button>
+          </div>
+
+          <div class="toolbar-presets" role="group" aria-label="Órdenes sugeridos">
+            <span class="toolbar-label">Rutas:</span>
+            <button class="chip active" data-preset="original" type="button">Original (1–8)</button>
+            <button class="chip" data-preset="ejemplo1" type="button">Lectura 1</button>
+            <button class="chip" data-preset="ejemplo2" type="button">Lectura 2</button>
+            <button class="chip" data-preset="inverso" type="button">Inverso (8–1)</button>
+          </div>
+
+          <div class="toolbar-views" role="group" aria-label="Modo de visualización">
+            <button id="view-full" class="view-btn active" type="button" aria-pressed="true">Poema completo</button>
+            <button id="view-step" class="view-btn" type="button" aria-pressed="false">Verso por verso</button>
+          </div>
+        </div>
+
+        <!-- Full Poem Interactive List (Drag & Drop + Reorder Buttons) -->
+        <div id="poem1-full-container" class="poem1-stage">
+          <p class="interaction-hint">
+            <span aria-hidden="true">↕</span> Arrastra cualquier verso o usa las flechas para construir tu propio orden.
+          </p>
+          <ol id="verse-list" class="verse-list" aria-label="Fragmentos del poema La ciudad también sabe perderse">
+            <!-- Populated dynamically by app.js -->
+          </ol>
+        </div>
+
+        <!-- Step-by-step Focus Mode -->
+        <div id="poem1-step-container" class="poem1-step-stage" hidden>
+          <div class="step-card">
+            <div class="step-meta">
+              <span id="step-position" class="step-position">Posición 1 de 8</span>
+              <span id="step-fragment-id" class="step-fragment-id">Fragmento #1</span>
+            </div>
+            <p id="step-verse-text" class="step-verse-text"></p>
+            <div class="step-controls">
+              <button id="btn-prev-step" class="btn btn-secondary" type="button">← Anterior</button>
+              <div id="step-dots" class="step-dots" aria-hidden="true"></div>
+              <button id="btn-next-step" class="btn btn-primary" type="button">Siguiente →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Combinations History -->
+        <div class="history-bar" id="history-bar" hidden>
+          <span class="history-label">Combinaciones exploradas en esta sesión:</span>
+          <div id="history-chips" class="history-chips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POEMA 2: El otro lado del espejo (Estrofas, interpretaciones y audios de Drive) -->
+    <section id="el-otro-lado" class="section poem-section poem-audio">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">02 · Poema sonoro e interpretativo</span>
+            <h2 class="section-title">El otro lado del espejo</h2>
+            <p class="section-desc">
+              A diferencia del primer poema, esta obra conserva su estructura en ocho apartados. Selecciona cualquier estrofa para explorar sus posibles interpretaciones simbólicas y escucha las grabaciones de evidencia alojadas en Google Drive.
+            </p>
+          </div>
+        </div>
+
+        <!-- Audio Evidence Panel -->
+        <div class="audio-showcase" aria-labelledby="audio-heading">
+          <div class="audio-showcase-header">
+            <div>
+              <h3 id="audio-heading">Evidencia sonora · Versiones de lectura</h3>
+              <p class="audio-subtitle">
+                Tres registros de audio que muestran cómo se puede abordar, entonar e interpretar cada apartado del poema.
+              </p>
+            </div>
+            <span class="audio-source-tag">Archivos de Google Drive</span>
+          </div>
+
+          <div class="audio-grid" id="audio-grid">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+
+        <!-- 8 Stanzas + Interpretations -->
+        <div class="stanzas-layout">
+          <div class="stanzas-grid" id="stanzas-grid">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <aside class="resource-note" aria-label="Nota sobre la lectura">
+            <span class="note-kicker">Un recurso interesante</span>
+            <p>
+              Aunque aquí presentamos el poema en su orden original, la obra también permite cambiar el orden de sus estrofas sin perder completamente el sentido. Por ejemplo, si comienza con la última estrofa (<strong>El silencio</strong>), puede entenderse como una reflexión sobre el autoconocimiento; si comienza con la primera (<strong>El pájaro</strong>), puede leerse como una búsqueda de libertad.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">Poemas infinitos</p>
+        <p class="footer-note">Un poema, infinitas posibilidades · No existe un único orden.</p>
+      </div>
+      <a href="#top" class="btn btn-ghost">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

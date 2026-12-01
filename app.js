@@ -1,5 +1,5 @@
 /**
- * Poemas infinitos — Interactive Poem Generator & Audio/Interpretive Showcase
+ * Poemas infinitos — Interactive Literary Platform
  */
 
 const POEM1_VERSES = [
@@ -76,6 +76,7 @@ const POEM2_AUDIOS = [
     id: 'v1',
     title: 'Versión 1 · El otro lado del espejo',
     description: 'Primera muestra sonora de lectura e interpretación de los apartados.',
+    focus: 'Evidencia de lectura · Registro 01',
     src: 'assets/audio/version-1.ogg',
     driveUrl: 'https://drive.google.com/file/d/1cTA5qnng37-16rlPa1CRJYSNXG1zt8tv/view'
   },
@@ -83,6 +84,7 @@ const POEM2_AUDIOS = [
     id: 'v2',
     title: 'Versión 2 · El otro lado del espejo',
     description: 'Segunda propuesta de ritmo, pausa y tratamiento vocal del poema.',
+    focus: 'Evidencia de lectura · Registro 02',
     src: 'assets/audio/version-2.ogg',
     driveUrl: 'https://drive.google.com/file/d/1vP7s9jQGOE5DKWwpo01MEEeY4OZFhHP6/view'
   },
@@ -90,22 +92,113 @@ const POEM2_AUDIOS = [
     id: 'v3',
     title: 'Versión 3 · El otro lado del espejo',
     description: 'Tercera evidencia sonora para explorar otro matiz interpretativo.',
+    focus: 'Evidencia de lectura · Registro 03',
     src: 'assets/audio/version-3.ogg',
     driveUrl: 'https://drive.google.com/file/d/1-zKduZoC0OBbqdO9GGCORG4M5c1VHTau/view'
+  }
+];
+
+/* Experimental branching tree data (4 levels) */
+const TREE_LEVELS = [
+  [
+    { tag: 'Umbral · La ciudad', verse: 'En la esquina donde la lluvia borra los nombres,' },
+    { tag: 'Espejo · El pájaro', verse: 'Detrás del vidrio alguien sueña con abrir las alas,' },
+    { tag: 'Silencio · La noche', verse: 'Cuando el reloj detiene su marcha sobre la mesa,' }
+  ],
+  [
+    { tag: 'Ruta · Memoria', verse: 'una sombra recoge las palabras que no supimos decir' },
+    { tag: 'Ruta · Calles', verse: 'las ventanas despiertan secretos que nadie se atreve a contar' },
+    { tag: 'Ruta · Mar', verse: 'cada ola devuelve preguntas que la tierra quiso esconder' }
+  ],
+  [
+    { tag: 'Desvío · Resistencia', verse: 'y nacen flores entre piedras sin pedir permiso al jardín,' },
+    { tag: 'Desvío · Azar', verse: 'mientras el destino ensaya otra casualidad que se repite,' },
+    { tag: 'Desvío · Tiempo', verse: 'aunque nuestras huellas sigan intactas en el mismo lugar,' }
+  ],
+  [
+    { tag: 'Cierre · Encuentro', verse: 'porque perderse también es otra forma de aprender a vivir.' },
+    { tag: 'Cierre · Puerta', verse: 'y al mirar por la cerradura descubrimos que alguien más entró.' },
+    { tag: 'Cierre · Infinito', verse: 'demostrando que ningún poema termina en un único orden.' }
+  ]
+];
+
+/* Boom Latinoamericano authors (from BBC Mundo article) */
+const BOOM_AUTHORS = [
+  {
+    name: 'Gabriel García Márquez',
+    work: 'Cien años de soledad (1967)',
+    image: 'assets/authors/garcia-marquez.webp',
+    note: 'El tiempo circular, la memoria colectiva y lo maravilloso cotidiano como territorio literario.'
+  },
+  {
+    name: 'Julio Cortázar',
+    work: 'Rayuela (1963)',
+    image: 'assets/authors/cortazar.webp',
+    note: 'Pionero de la lectura no lineal: un tablero de dirección que invita al lector a elegir su propio orden.'
+  },
+  {
+    name: 'Carlos Fuentes',
+    work: 'La muerte de Artemio Cruz (1962)',
+    image: 'assets/authors/carlos-fuentes.webp',
+    note: 'Narrativa fragmentada en múltiples voces y tiempos que reconstruyen una vida desde distintos ángulos.'
+  },
+  {
+    name: 'Mario Vargas Llosa y Carmen Balcells',
+    work: 'La ciudad y los perros · Impulso editorial',
+    image: 'assets/authors/vargas-llosa-balcells.webp',
+    note: 'La ciudad como laberinto de perspectivas y la red editorial que proyectó al Boom latinoamericano al mundo.'
+  },
+  {
+    name: 'Cristina Peri Rossi',
+    work: 'Voz poética y narrativa del exilio',
+    image: 'assets/authors/cristina-peri-rossi.webp',
+    note: 'Exploración del deseo, la palabra y el desplazamiento como espacios de resistencia literaria.'
+  },
+  {
+    name: 'Encuentro del Boom',
+    work: 'Vargas Llosa, Cortázar, Fuentes y García Márquez',
+    image: 'assets/authors/boom-grupo.webp',
+    note: 'Una generación que rompió la linealidad tradicional y convirtió al lector en cómplice activo del texto.'
+  }
+];
+
+/* YouTube external literary inspirations */
+const YOUTUBE_LINKS = [
+  {
+    badge: 'YouTube · Lectura no lineal',
+    title: 'Julio Cortázar y «Rayuela»: leer sin un único orden',
+    desc: 'Cómo funciona el tablero de dirección y por qué el lector se vuelve coautor del recorrido.',
+    url: 'https://www.youtube.com/results?search_query=Julio+Cortazar+Rayuela+lectura+no+lineal'
+  },
+  {
+    badge: 'YouTube · Boom Latinoamericano',
+    title: 'Gabriel García Márquez y el Boom latinoamericano',
+    desc: 'Documentales, entrevistas y análisis sobre la revolución narrativa latinoamericana del siglo XX.',
+    url: 'https://www.youtube.com/results?search_query=Boom+latinoamericano+Gabriel+Garcia+Marquez+documental'
+  },
+  {
+    badge: 'YouTube · Poesía experimental',
+    title: 'Poesía combinatoria y literatura potencial (Oulipo)',
+    desc: 'Exploraciones sobre cómo un conjunto finito de versos genera miles de poemas posibles.',
+    url: 'https://www.youtube.com/results?search_query=poesia+combinatoria+Oulipo+Raymond+Queneau'
   }
 ];
 
 // Application State
 const state = {
   order: [...POEM1_PRESETS.original],
-  viewMode: 'full', // 'full' | 'step'
+  viewMode: 'full',
   stepIndex: 0,
   history: [],
-  draggedIndex: null
+  draggedIndex: null,
+  stanzaMode: 'original', // 'original' | 'silencio'
+  treePath: []
 };
 
 // DOM References
 const els = {
+  navToggle: document.getElementById('nav-toggle'),
+  mainNav: document.getElementById('main-nav'),
   orderCode: document.getElementById('current-order-code'),
   verseList: document.getElementById('verse-list'),
   fullContainer: document.getElementById('poem1-full-container'),
@@ -125,6 +218,17 @@ const els = {
   historyChips: document.getElementById('history-chips'),
   audioGrid: document.getElementById('audio-grid'),
   stanzasGrid: document.getElementById('stanzas-grid'),
+  stanzasOrderCode: document.getElementById('stanzas-order-code'),
+  stanzaModeBtns: document.querySelectorAll('.chip[data-stanza-mode]'),
+  treeLevelBadge: document.getElementById('tree-level-badge'),
+  treeChoices: document.getElementById('tree-choices'),
+  treePoemPreview: document.getElementById('tree-poem-preview'),
+  treeEmptyHint: document.getElementById('tree-empty-hint'),
+  btnTreeBack: document.getElementById('btn-tree-back'),
+  btnTreeReset: document.getElementById('btn-tree-reset'),
+  btnCopyTree: document.getElementById('btn-copy-tree'),
+  authorsGrid: document.getElementById('authors-grid'),
+  youtubeGrid: document.getElementById('youtube-grid'),
   toast: document.getElementById('toast')
 };
 
@@ -166,7 +270,56 @@ function shuffleOrder(currentOrder) {
 }
 
 /* ==========================================================================
-   Poem 1 Rendering & Interactions
+   Mobile Navigation & Scroll Reveal
+   ========================================================================== */
+
+function setupNavigation() {
+  if (!els.navToggle || !els.mainNav) return;
+
+  els.navToggle.addEventListener('click', () => {
+    const isOpen = els.mainNav.classList.toggle('is-open');
+    els.navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  els.mainNav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      els.mainNav.classList.remove('is-open');
+      els.navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
+function setupSidePortraitsReveal() {
+  const portraits = document.querySelectorAll('[data-reveal]');
+  if (!portraits.length || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+
+  // Reveal side portraits progressively as the user scrolls past the hero
+  const revealOnScroll = () => {
+    const scrollY = window.scrollY;
+    portraits.forEach((el, idx) => {
+      const threshold = 320 + idx * 240;
+      el.classList.toggle('is-visible', scrollY > threshold);
+      observer.observe(el);
+    });
+  };
+
+  window.addEventListener('scroll', revealOnScroll, { passive: true });
+  revealOnScroll();
+}
+
+/* ==========================================================================
+   Poem 1: La ciudad también sabe perderse
    ========================================================================== */
 
 function recordHistory(order) {
@@ -214,13 +367,12 @@ function renderPoem1() {
   els.orderCode.textContent = formatOrder(state.order);
   syncPresetChips();
 
-  // Render full list
   els.verseList.innerHTML = '';
   state.order.forEach((verseId, idx) => {
     const verse = getVerseById(verseId);
     const li = document.createElement('li');
     li.className = 'verse-item entering';
-    li.style.animationDelay = `${idx * 28}ms`;
+    li.style.animationDelay = `${idx * 26}ms`;
     li.draggable = true;
     li.dataset.index = idx;
 
@@ -236,7 +388,6 @@ function renderPoem1() {
       </div>
     `;
 
-    // Move up / down buttons
     li.querySelectorAll('.move-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const dir = Number(btn.dataset.dir);
@@ -244,7 +395,6 @@ function renderPoem1() {
       });
     });
 
-    // Drag & Drop events
     li.addEventListener('dragstart', (e) => {
       state.draggedIndex = idx;
       li.classList.add('dragging');
@@ -330,7 +480,7 @@ function setViewMode(mode) {
 }
 
 /* ==========================================================================
-   Poem 2 Rendering (Audio Evidence + Stanzas & Interpretations)
+   Poem 2: El otro lado del espejo (Audio + Stanzas)
    ========================================================================== */
 
 function renderPoem2Audios() {
@@ -345,6 +495,7 @@ function renderPoem2Audios() {
         <div>
           <h4 class="audio-card-title">${audioItem.title}</h4>
           <p class="audio-card-desc">${audioItem.description}</p>
+          <span class="audio-focus-tag">${audioItem.focus}</span>
         </div>
         <div class="audio-eq" aria-hidden="true">
           <span></span><span></span><span></span>
@@ -361,7 +512,6 @@ function renderPoem2Audios() {
 
     const audioEl = card.querySelector('audio');
     audioEl.addEventListener('play', () => {
-      // Pause any other active audio players
       document.querySelectorAll('.audio-player-element').forEach((other) => {
         if (other !== audioEl && !other.paused) {
           other.pause();
@@ -370,22 +520,26 @@ function renderPoem2Audios() {
       card.classList.add('is-playing');
     });
 
-    audioEl.addEventListener('pause', () => {
-      card.classList.remove('is-playing');
-    });
-
-    audioEl.addEventListener('ended', () => {
-      card.classList.remove('is-playing');
-    });
+    audioEl.addEventListener('pause', () => card.classList.remove('is-playing'));
+    audioEl.addEventListener('ended', () => card.classList.remove('is-playing'));
 
     els.audioGrid.appendChild(card);
   });
 }
 
 function renderPoem2Stanzas() {
+  const ordered = state.stanzaMode === 'silencio'
+    ? [...POEM2_STANZAS].reverse()
+    : POEM2_STANZAS;
+
+  els.stanzasOrderCode.textContent = ordered.map((s) => s.id).join(' · ');
+  els.stanzaModeBtns.forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.stanzaMode === state.stanzaMode);
+  });
+
   els.stanzasGrid.innerHTML = '';
 
-  POEM2_STANZAS.forEach((stanza) => {
+  ordered.forEach((stanza) => {
     const card = document.createElement('article');
     card.className = 'stanza-card';
 
@@ -425,37 +579,138 @@ function renderPoem2Stanzas() {
 }
 
 /* ==========================================================================
-   Event Wiring & Init
+   Section 03: Árbol de versos (Branching Tree Builder)
+   ========================================================================== */
+
+function renderTree() {
+  const level = state.treePath.length;
+  const maxLevels = TREE_LEVELS.length;
+
+  els.btnTreeBack.disabled = level === 0;
+  els.btnCopyTree.disabled = level === 0;
+  els.treeEmptyHint.hidden = level > 0;
+
+  // Render assembled poem preview
+  els.treePoemPreview.innerHTML = '';
+  state.treePath.forEach((node) => {
+    const li = document.createElement('li');
+    li.className = 'tree-poem-line';
+    li.textContent = node.verse;
+    els.treePoemPreview.appendChild(li);
+  });
+
+  // Render current branch choices or completion state
+  els.treeChoices.innerHTML = '';
+
+  if (level >= maxLevels) {
+    els.treeLevelBadge.textContent = `Recorrido completo (${maxLevels} de ${maxLevels})`;
+    const doneBox = document.createElement('div');
+    doneBox.className = 'tree-complete-box';
+    doneBox.innerHTML = `
+      <p>Has tejido un poema completo a partir de tus decisiones. Puedes copiarlo o reiniciar el árbol para explorar otra ramificación.</p>
+      <button type="button" class="btn btn-primary" id="btn-tree-restart-inline">Explorar otro camino</button>
+    `;
+    doneBox.querySelector('#btn-tree-restart-inline').addEventListener('click', () => {
+      state.treePath = [];
+      renderTree();
+    });
+    els.treeChoices.appendChild(doneBox);
+    return;
+  }
+
+  const levelLabels = [
+    'Nivel 1 de 4 · Elige el inicio',
+    'Nivel 2 de 4 · Elige la dirección',
+    'Nivel 3 de 4 · Elige el desvío',
+    'Nivel 4 de 4 · Elige el cierre'
+  ];
+  els.treeLevelBadge.textContent = levelLabels[level];
+
+  TREE_LEVELS[level].forEach((branch) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tree-branch-btn';
+    btn.innerHTML = `
+      <span class="tree-branch-tag">${branch.tag}</span>
+      <span class="tree-branch-verse">${branch.verse}</span>
+    `;
+    btn.addEventListener('click', () => {
+      state.treePath.push(branch);
+      renderTree();
+    });
+    els.treeChoices.appendChild(btn);
+  });
+}
+
+/* ==========================================================================
+   Section 04: Referentes Literarios & YouTube
+   ========================================================================== */
+
+function renderReferences() {
+  els.authorsGrid.innerHTML = '';
+  BOOM_AUTHORS.forEach((author) => {
+    const card = document.createElement('article');
+    card.className = 'author-card';
+    card.innerHTML = `
+      <img class="author-photo" src="${author.image}" alt="${author.name}" loading="lazy" />
+      <div class="author-body">
+        <h3 class="author-name">${author.name}</h3>
+        <p class="author-work">${author.work}</p>
+        <p class="author-note">${author.note}</p>
+      </div>
+    `;
+    els.authorsGrid.appendChild(card);
+  });
+
+  els.youtubeGrid.innerHTML = '';
+  YOUTUBE_LINKS.forEach((item) => {
+    const link = document.createElement('a');
+    link.className = 'youtube-card';
+    link.href = item.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.innerHTML = `
+      <div>
+        <span class="yt-badge">▶ ${item.badge}</span>
+        <h4 class="yt-title">${item.title}</h4>
+        <p class="yt-desc">${item.desc}</p>
+      </div>
+      <span class="yt-cta">Ver en YouTube ↗</span>
+    `;
+    els.youtubeGrid.appendChild(link);
+  });
+}
+
+/* ==========================================================================
+   Init
    ========================================================================== */
 
 function init() {
-  // Initial history & render
+  setupNavigation();
+  setupSidePortraitsReveal();
+
   recordHistory(state.order);
   renderPoem1();
   renderPoem2Audios();
   renderPoem2Stanzas();
+  renderTree();
+  renderReferences();
 
-  // Shuffle button
+  // Poem 1 controls
   els.btnShuffle.addEventListener('click', () => {
-    const next = shuffleOrder(state.order);
-    applyOrder(next, { record: true });
+    applyOrder(shuffleOrder(state.order), { record: true });
   });
 
-  // Preset buttons
   els.presetChips.forEach((chip) => {
     chip.addEventListener('click', () => {
       const preset = POEM1_PRESETS[chip.dataset.preset];
-      if (preset) {
-        applyOrder(preset, { record: true });
-      }
+      if (preset) applyOrder(preset, { record: true });
     });
   });
 
-  // View toggle
   els.btnViewFull.addEventListener('click', () => setViewMode('full'));
   els.btnViewStep.addEventListener('click', () => setViewMode('step'));
 
-  // Step navigation
   els.btnPrevStep.addEventListener('click', () => {
     if (state.stepIndex > 0) {
       state.stepIndex -= 1;
@@ -470,13 +725,44 @@ function init() {
     }
   });
 
-  // Copy poem to clipboard
   els.btnCopy.addEventListener('click', async () => {
     const lines = state.order.map((id) => getVerseById(id).text).join('\n');
     const fullText = `La ciudad también sabe perderse\n(Orden: ${formatOrder(state.order)})\n\n${lines}`;
     try {
       await navigator.clipboard.writeText(fullText);
       showToast('Poema copiado al portapapeles con el orden actual.');
+    } catch {
+      showToast('No se pudo copiar automáticamente.');
+    }
+  });
+
+  // Poem 2 stanza mode toggle
+  els.stanzaModeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.stanzaMode = btn.dataset.stanzaMode;
+      renderPoem2Stanzas();
+    });
+  });
+
+  // Tree controls
+  els.btnTreeBack.addEventListener('click', () => {
+    if (state.treePath.length > 0) {
+      state.treePath.pop();
+      renderTree();
+    }
+  });
+
+  els.btnTreeReset.addEventListener('click', () => {
+    state.treePath = [];
+    renderTree();
+  });
+
+  els.btnCopyTree.addEventListener('click', async () => {
+    if (!state.treePath.length) return;
+    const text = `Mi recorrido en Poemas infinitos\n\n${state.treePath.map((n) => n.verse).join('\n')}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Poema ramificado copiado al portapapeles.');
     } catch {
       showToast('No se pudo copiar automáticamente.');
     }

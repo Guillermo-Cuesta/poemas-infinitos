@@ -4,15 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Poemas infinitos — Un poema, infinitas posibilidades</title>
-  <meta name="description" content="Un espacio literario interactivo donde cada verso es una posibilidad y no existe un único orden de lectura." />
+  <meta name="description" content="Plataforma web literaria e interactiva para explorar poemas combinatorios, piezas sonoras, recorridos ramificados y referentes del Boom latinoamericano." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle ambient grain & orbital background -->
+  <!-- Subtle ambient grain -->
   <div class="ambient-grain" aria-hidden="true"></div>
+
+  <!-- Desktop-only atmospheric side portraits (Boom Latinoamericano) -->
+  <aside class="side-gallery side-gallery-left" aria-hidden="true">
+    <figure class="side-portrait" data-reveal>
+      <img src="assets/authors/garcia-marquez.webp" alt="" loading="lazy" />
+      <figcaption>Gabriel García Márquez</figcaption>
+    </figure>
+    <figure class="side-portrait" data-reveal>
+      <img src="assets/authors/carlos-fuentes.webp" alt="" loading="lazy" />
+      <figcaption>Carlos Fuentes</figcaption>
+    </figure>
+  </aside>
+
+  <aside class="side-gallery side-gallery-right" aria-hidden="true">
+    <figure class="side-portrait" data-reveal>
+      <img src="assets/authors/cortazar.webp" alt="" loading="lazy" />
+      <figcaption>Julio Cortázar</figcaption>
+    </figure>
+    <figure class="side-portrait" data-reveal>
+      <img src="assets/authors/cristina-peri-rossi.webp" alt="" loading="lazy" />
+      <figcaption>Cristina Peri Rossi</figcaption>
+    </figure>
+  </aside>
 
   <!-- Top Navigation -->
   <header class="site-header" id="top">
@@ -21,10 +44,26 @@
         <span class="brand-dot" aria-hidden="true"></span>
         <span>Poemas infinitos</span>
       </a>
-      <nav class="main-nav" aria-label="Navegación principal">
+
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="main-nav"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
         <a href="#manifiesto">Manifiesto</a>
-        <a href="#la-ciudad">La ciudad también sabe perderse</a>
-        <a href="#el-otro-lado">El otro lado del espejo</a>
+        <a href="#la-ciudad">La ciudad</a>
+        <a href="#el-otro-lado">El otro lado</a>
+        <a href="#arbol-versos">Árbol de versos</a>
+        <a href="#referentes">Referentes</a>
       </nav>
     </div>
   </header>
@@ -42,13 +81,14 @@
       </div>
 
       <div class="container hero-content">
-        <p class="eyebrow">Proyecto poético interactivo</p>
+        <p class="eyebrow">Plataforma web literaria interactiva</p>
         <h1 id="hero-title" class="hero-title">Poemas infinitos</h1>
         <p class="hero-subtitle">Un poema, infinitas posibilidades</p>
         <p class="hero-thesis">«No existe un único orden.»</p>
         <div class="hero-actions">
           <a href="#la-ciudad" class="btn btn-primary">Explorar «La ciudad también sabe perderse»</a>
           <a href="#el-otro-lado" class="btn btn-secondary">Escuchar «El otro lado del espejo»</a>
+          <a href="#arbol-versos" class="btn btn-ghost-light">Armar poema ramificado</a>
         </div>
       </div>
     </section>
@@ -57,7 +97,7 @@
     <section id="manifiesto" class="section manifesto-section">
       <div class="container manifesto-grid">
         <div class="manifesto-label">
-          <span class="section-index">00</span>
+          <span class="section-index">00 · Manifiesto</span>
           <h2>Sobre el proyecto</h2>
         </div>
         <div class="manifesto-body">
@@ -68,7 +108,7 @@
             Te invitamos a explorar, compartir y transformar poemas a través de diferentes rutas de lectura y escritura, donde un verso puede ocupar el inicio, el medio o el final de una composición, dando lugar a nuevas interpretaciones, sentidos y emociones.
           </p>
           <p>
-            Aquí podrás descubrir cómo un mismo texto cambia al reordenar sus fragmentos y escuchar distintas versiones sonoras que muestran cómo puede abordarse una obra poética. Cada aporte se convierte en una pieza que puede combinarse con otras, abriendo caminos inesperados para construir nuevas composiciones.
+            Aquí podrás descubrir cómo un mismo texto cambia al reordenar sus fragmentos, escuchar distintas versiones sonoras que muestran cómo puede abordarse una obra poética, construir recorridos ramificados y conocer los referentes literarios que inspiran este proyecto.
           </p>
           <blockquote class="manifesto-quote">
             No existe un único orden.
@@ -123,7 +163,7 @@
         <!-- Full Poem Interactive List (Drag & Drop + Reorder Buttons) -->
         <div id="poem1-full-container" class="poem1-stage">
           <p class="interaction-hint">
-            <span aria-hidden="true">↕</span> Arrastra cualquier verso o usa las flechas para construir tu propio orden.
+            <span aria-hidden="true">↕</span> Arrastra cualquier verso (o usa las flechas ↑ ↓ en móvil) para construir tu propio orden.
           </p>
           <ol id="verse-list" class="verse-list" aria-label="Fragmentos del poema La ciudad también sabe perderse">
             <!-- Populated dynamically by app.js -->
@@ -162,7 +202,7 @@
             <span class="section-index">02 · Poema sonoro e interpretativo</span>
             <h2 class="section-title">El otro lado del espejo</h2>
             <p class="section-desc">
-              A diferencia del primer poema, esta obra conserva su estructura en ocho apartados. Selecciona cualquier estrofa para explorar sus posibles interpretaciones simbólicas y escucha las grabaciones de evidencia alojadas en Google Drive.
+              Esta obra no genera combinaciones aleatorias automáticas: conserva sus ocho apartados y se acompaña de tres registros sonoros alojados en Google Drive que muestran distintas formas de abordar e interpretar cada estrofa.
             </p>
           </div>
         </div>
@@ -173,7 +213,7 @@
             <div>
               <h3 id="audio-heading">Evidencia sonora · Versiones de lectura</h3>
               <p class="audio-subtitle">
-                Tres registros de audio que muestran cómo se puede abordar, entonar e interpretar cada apartado del poema.
+                Escucha cada versión directamente en la página o ábrela en Google Drive. También puedes filtrar los apartados asociados a cada registro.
               </p>
             </div>
             <span class="audio-source-tag">Archivos de Google Drive</span>
@@ -181,6 +221,18 @@
 
           <div class="audio-grid" id="audio-grid">
             <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+
+        <!-- Stanza Order Resource Toggle -->
+        <div class="stanzas-toolbar">
+          <div class="stanzas-toolbar-info">
+            <span class="toolbar-label">Lectura de los 8 apartados:</span>
+            <code id="stanzas-order-code" class="order-code-sm">1 · 2 · 3 · 4 · 5 · 6 · 7 · 8</code>
+          </div>
+          <div class="stanzas-toolbar-actions">
+            <button class="chip active" data-stanza-mode="original" type="button">Orden original (1–8)</button>
+            <button class="chip" data-stanza-mode="silencio" type="button">Iniciar en El silencio (8–1)</button>
           </div>
         </div>
 
@@ -193,9 +245,86 @@
           <aside class="resource-note" aria-label="Nota sobre la lectura">
             <span class="note-kicker">Un recurso interesante</span>
             <p>
-              Aunque aquí presentamos el poema en su orden original, la obra también permite cambiar el orden de sus estrofas sin perder completamente el sentido. Por ejemplo, si comienza con la última estrofa (<strong>El silencio</strong>), puede entenderse como una reflexión sobre el autoconocimiento; si comienza con la primera (<strong>El pájaro</strong>), puede leerse como una búsqueda de libertad.
+              Aunque este poema conserva su estructura en ocho apartados, también permite cambiar el orden de sus estrofas sin perder completamente el sentido. Por ejemplo, si comienza con la última estrofa (<strong>El silencio</strong>), puede entenderse como una reflexión sobre el autoconocimiento; si comienza con la primera (<strong>El pájaro</strong>), puede leerse como una búsqueda de libertad.
             </p>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 03: Árbol de versos (Exploración ramificada experimental) -->
+    <section id="arbol-versos" class="section poem-section poem-tree">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">03 · Exploración experimental</span>
+            <h2 class="section-title">Árbol de versos · Arma tu recorrido</h2>
+            <p class="section-desc">
+              Elige un punto de partida y decide cómo continúa el poema en cada ramificación. Cada camino conecta símbolos de la ciudad, la memoria, el espejo y el silencio para construir una composición única.
+            </p>
+          </div>
+          <div class="tree-actions">
+            <button id="btn-tree-back" class="btn btn-ghost" type="button" disabled>← Paso anterior</button>
+            <button id="btn-tree-reset" class="btn btn-secondary" type="button">Reiniciar árbol</button>
+          </div>
+        </div>
+
+        <div class="tree-workspace">
+          <!-- Interactive Choice Branches -->
+          <div class="tree-branch-panel">
+            <div class="tree-step-indicator">
+              <span id="tree-level-badge" class="tree-level-badge">Nivel 1 de 4 · Elige el inicio</span>
+            </div>
+            <div id="tree-choices" class="tree-choices">
+              <!-- Populated dynamically by app.js -->
+            </div>
+          </div>
+
+          <!-- Assembled Poem Preview -->
+          <div class="tree-result-panel">
+            <div class="tree-result-header">
+              <h3>Tu poema ramificado</h3>
+              <button id="btn-copy-tree" class="btn btn-ghost btn-sm" type="button" disabled>Copiar</button>
+            </div>
+            <ol id="tree-poem-preview" class="tree-poem-preview">
+              <!-- Populated dynamically by app.js -->
+            </ol>
+            <p id="tree-empty-hint" class="tree-empty-hint">
+              Selecciona una primera rama para comenzar a tejer tu poema.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 04: Referentes e influencias literarias -->
+    <section id="referentes" class="section poem-section poem-references">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">04 · Referentes e influencias</span>
+            <h2 class="section-title">Boom latinoamericano e inspiraciones</h2>
+            <p class="section-desc">
+              Obras, autores y recursos audiovisuales que dialogan con la idea de la lectura no lineal, la memoria compartida y la experimentación literaria.
+            </p>
+          </div>
+        </div>
+
+        <!-- Boom Latinoamericano Portraits Grid (from BBC Mundo article) -->
+        <div class="authors-grid" id="authors-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+        <p class="sources-caption">
+          Imágenes de archivo del Boom latinoamericano referenciadas desde
+          <a href="https://www.bbc.com/mundo/articles/c5yrp2826pgo" target="_blank" rel="noopener noreferrer">BBC Mundo</a>.
+        </p>
+
+        <!-- YouTube & External Literary Links -->
+        <div class="youtube-block">
+          <h3 class="subsection-title">Obras inspiradoras y enlaces en YouTube</h3>
+          <div class="youtube-grid" id="youtube-grid">
+            <!-- Populated dynamically by app.js -->
+          </div>
         </div>
       </div>
     </section>

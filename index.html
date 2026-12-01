@@ -11,31 +11,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle ambient grain -->
   <div class="ambient-grain" aria-hidden="true"></div>
-
-  <!-- Desktop-only atmospheric side portraits (Boom Latinoamericano) -->
-  <aside class="side-gallery side-gallery-left" aria-hidden="true">
-    <figure class="side-portrait" data-reveal>
-      <img src="assets/authors/garcia-marquez.webp" alt="" loading="lazy" />
-      <figcaption>Gabriel García Márquez</figcaption>
-    </figure>
-    <figure class="side-portrait" data-reveal>
-      <img src="assets/authors/carlos-fuentes.webp" alt="" loading="lazy" />
-      <figcaption>Carlos Fuentes</figcaption>
-    </figure>
-  </aside>
-
-  <aside class="side-gallery side-gallery-right" aria-hidden="true">
-    <figure class="side-portrait" data-reveal>
-      <img src="assets/authors/cortazar.webp" alt="" loading="lazy" />
-      <figcaption>Julio Cortázar</figcaption>
-    </figure>
-    <figure class="side-portrait" data-reveal>
-      <img src="assets/authors/cristina-peri-rossi.webp" alt="" loading="lazy" />
-      <figcaption>Cristina Peri Rossi</figcaption>
-    </figure>
-  </aside>
 
   <!-- Top Navigation -->
   <header class="site-header" id="top">
@@ -64,6 +40,7 @@
         <a href="#el-otro-lado">El otro lado</a>
         <a href="#arbol-versos">Árbol de versos</a>
         <a href="#referentes">Referentes</a>
+        <a href="#obras-inspiradoras">Obras y YouTube</a>
       </nav>
     </div>
   </header>
@@ -93,14 +70,18 @@
       </div>
     </section>
 
-    <!-- Manifiesto / Descripción -->
-    <section id="manifiesto" class="section manifesto-section">
-      <div class="container manifesto-grid">
+    <!-- 00: Manifiesto / Descripción (Fondo: Grupo del Boom Latinoamericano) -->
+    <section id="manifiesto" class="section section-with-bg section-manifesto">
+      <div class="section-bg" style="background-image: url('assets/authors/boom-grupo.webp');" aria-hidden="true"></div>
+      <div class="section-scrim" aria-hidden="true"></div>
+      <span class="bg-credit" aria-hidden="true">Fondo: Vargas Llosa, Cortázar, Fuentes y García Márquez</span>
+
+      <div class="container section-inner manifesto-grid">
         <div class="manifesto-label">
           <span class="section-index">00 · Manifiesto</span>
           <h2>Sobre el proyecto</h2>
         </div>
-        <div class="manifesto-body">
+        <div class="manifesto-body glass-panel">
           <p class="lead">
             La poesía no tiene un único camino ni una forma definitiva de existir. En este espacio, cada verso es una posibilidad y cada lector puede convertirse en creador.
           </p>
@@ -117,9 +98,13 @@
       </div>
     </section>
 
-    <!-- POEMA 1: La ciudad también sabe perderse (Generador combinatorio) -->
-    <section id="la-ciudad" class="section poem-section poem-generative">
-      <div class="container">
+    <!-- 01: La ciudad también sabe perderse (Fondo: Julio Cortázar) -->
+    <section id="la-ciudad" class="section section-with-bg poem-generative">
+      <div class="section-bg" style="background-image: url('assets/authors/cortazar.webp');" aria-hidden="true"></div>
+      <div class="section-scrim" aria-hidden="true"></div>
+      <span class="bg-credit" aria-hidden="true">Fondo: Julio Cortázar</span>
+
+      <div class="container section-inner">
         <div class="section-header">
           <div>
             <span class="section-index">01 · Poema combinatorio</span>
@@ -134,7 +119,6 @@
           </div>
         </div>
 
-        <!-- Controls Toolbar -->
         <div class="generator-toolbar" role="region" aria-label="Controles del generador de lectura">
           <div class="toolbar-primary">
             <button id="btn-shuffle" class="btn btn-primary" type="button">
@@ -160,17 +144,13 @@
           </div>
         </div>
 
-        <!-- Full Poem Interactive List (Drag & Drop + Reorder Buttons) -->
         <div id="poem1-full-container" class="poem1-stage">
           <p class="interaction-hint">
             <span aria-hidden="true">↕</span> Arrastra cualquier verso (o usa las flechas ↑ ↓ en móvil) para construir tu propio orden.
           </p>
-          <ol id="verse-list" class="verse-list" aria-label="Fragmentos del poema La ciudad también sabe perderse">
-            <!-- Populated dynamically by app.js -->
-          </ol>
+          <ol id="verse-list" class="verse-list" aria-label="Fragmentos del poema La ciudad también sabe perderse"></ol>
         </div>
 
-        <!-- Step-by-step Focus Mode -->
         <div id="poem1-step-container" class="poem1-step-stage" hidden>
           <div class="step-card">
             <div class="step-meta">
@@ -186,7 +166,6 @@
           </div>
         </div>
 
-        <!-- Recent Combinations History -->
         <div class="history-bar" id="history-bar" hidden>
           <span class="history-label">Combinaciones exploradas en esta sesión:</span>
           <div id="history-chips" class="history-chips"></div>
@@ -194,9 +173,13 @@
       </div>
     </section>
 
-    <!-- POEMA 2: El otro lado del espejo (Estrofas, interpretaciones y audios de Drive) -->
-    <section id="el-otro-lado" class="section poem-section poem-audio">
-      <div class="container">
+    <!-- 02: El otro lado del espejo (Fondo: Gabriel García Márquez) -->
+    <section id="el-otro-lado" class="section section-with-bg poem-audio">
+      <div class="section-bg" style="background-image: url('assets/authors/garcia-marquez.webp');" aria-hidden="true"></div>
+      <div class="section-scrim" aria-hidden="true"></div>
+      <span class="bg-credit" aria-hidden="true">Fondo: Gabriel García Márquez</span>
+
+      <div class="container section-inner">
         <div class="section-header">
           <div>
             <span class="section-index">02 · Poema sonoro e interpretativo</span>
@@ -207,24 +190,20 @@
           </div>
         </div>
 
-        <!-- Audio Evidence Panel -->
         <div class="audio-showcase" aria-labelledby="audio-heading">
           <div class="audio-showcase-header">
             <div>
               <h3 id="audio-heading">Evidencia sonora · Versiones de lectura</h3>
               <p class="audio-subtitle">
-                Escucha cada versión directamente en la página o ábrela en Google Drive. También puedes filtrar los apartados asociados a cada registro.
+                Escucha cada versión directamente en la página o ábrela en Google Drive.
               </p>
             </div>
             <span class="audio-source-tag">Archivos de Google Drive</span>
           </div>
 
-          <div class="audio-grid" id="audio-grid">
-            <!-- Populated dynamically by app.js -->
-          </div>
+          <div class="audio-grid" id="audio-grid"></div>
         </div>
 
-        <!-- Stanza Order Resource Toggle -->
         <div class="stanzas-toolbar">
           <div class="stanzas-toolbar-info">
             <span class="toolbar-label">Lectura de los 8 apartados:</span>
@@ -236,11 +215,8 @@
           </div>
         </div>
 
-        <!-- 8 Stanzas + Interpretations -->
         <div class="stanzas-layout">
-          <div class="stanzas-grid" id="stanzas-grid">
-            <!-- Populated dynamically by app.js -->
-          </div>
+          <div class="stanzas-grid" id="stanzas-grid"></div>
 
           <aside class="resource-note" aria-label="Nota sobre la lectura">
             <span class="note-kicker">Un recurso interesante</span>
@@ -252,9 +228,13 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 03: Árbol de versos (Exploración ramificada experimental) -->
-    <section id="arbol-versos" class="section poem-section poem-tree">
-      <div class="container">
+    <!-- 03: Árbol de versos (Fondo: Carlos Fuentes) -->
+    <section id="arbol-versos" class="section section-with-bg poem-tree">
+      <div class="section-bg" style="background-image: url('assets/authors/carlos-fuentes.webp');" aria-hidden="true"></div>
+      <div class="section-scrim" aria-hidden="true"></div>
+      <span class="bg-credit" aria-hidden="true">Fondo: Carlos Fuentes</span>
+
+      <div class="container section-inner">
         <div class="section-header">
           <div>
             <span class="section-index">03 · Exploración experimental</span>
@@ -270,25 +250,19 @@
         </div>
 
         <div class="tree-workspace">
-          <!-- Interactive Choice Branches -->
           <div class="tree-branch-panel">
             <div class="tree-step-indicator">
               <span id="tree-level-badge" class="tree-level-badge">Nivel 1 de 4 · Elige el inicio</span>
             </div>
-            <div id="tree-choices" class="tree-choices">
-              <!-- Populated dynamically by app.js -->
-            </div>
+            <div id="tree-choices" class="tree-choices"></div>
           </div>
 
-          <!-- Assembled Poem Preview -->
           <div class="tree-result-panel">
             <div class="tree-result-header">
               <h3>Tu poema ramificado</h3>
               <button id="btn-copy-tree" class="btn btn-ghost btn-sm" type="button" disabled>Copiar</button>
             </div>
-            <ol id="tree-poem-preview" class="tree-poem-preview">
-              <!-- Populated dynamically by app.js -->
-            </ol>
+            <ol id="tree-poem-preview" class="tree-poem-preview"></ol>
             <p id="tree-empty-hint" class="tree-empty-hint">
               Selecciona una primera rama para comenzar a tejer tu poema.
             </p>
@@ -297,34 +271,51 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 04: Referentes e influencias literarias -->
-    <section id="referentes" class="section poem-section poem-references">
-      <div class="container">
+    <!-- 04: Referentes del Boom latinoamericano (Fondo: Cristina Peri Rossi) -->
+    <section id="referentes" class="section section-with-bg poem-references">
+      <div class="section-bg" style="background-image: url('assets/authors/cristina-peri-rossi.webp');" aria-hidden="true"></div>
+      <div class="section-scrim" aria-hidden="true"></div>
+      <span class="bg-credit" aria-hidden="true">Fondo: Cristina Peri Rossi</span>
+
+      <div class="container section-inner">
         <div class="section-header">
           <div>
-            <span class="section-index">04 · Referentes e influencias</span>
-            <h2 class="section-title">Boom latinoamericano e inspiraciones</h2>
+            <span class="section-index">04 · Referentes literarios</span>
+            <h2 class="section-title">Voces del Boom latinoamericano</h2>
             <p class="section-desc">
-              Obras, autores y recursos audiovisuales que dialogan con la idea de la lectura no lineal, la memoria compartida y la experimentación literaria.
+              Autores que rompieron la linealidad tradicional del relato y convirtieron al lector en cómplice activo de la obra.
             </p>
           </div>
         </div>
 
-        <!-- Boom Latinoamericano Portraits Grid (from BBC Mundo article) -->
-        <div class="authors-grid" id="authors-grid">
-          <!-- Populated dynamically by app.js -->
-        </div>
+        <div class="authors-grid" id="authors-grid"></div>
         <p class="sources-caption">
           Imágenes de archivo del Boom latinoamericano referenciadas desde
           <a href="https://www.bbc.com/mundo/articles/c5yrp2826pgo" target="_blank" rel="noopener noreferrer">BBC Mundo</a>.
         </p>
+      </div>
+    </section>
 
-        <!-- YouTube & External Literary Links -->
-        <div class="youtube-block">
-          <h3 class="subsection-title">Obras inspiradoras y enlaces en YouTube</h3>
-          <div class="youtube-grid" id="youtube-grid">
-            <!-- Populated dynamically by app.js -->
+    <!-- 05: Obras inspiradoras y enlaces en YouTube (Sección independiente y diferenciada) -->
+    <section id="obras-inspiradoras" class="section section-with-bg section-youtube">
+      <div class="section-bg" style="background-image: url('assets/authors/vargas-llosa-balcells.webp');" aria-hidden="true"></div>
+      <div class="section-scrim section-scrim-warm" aria-hidden="true"></div>
+      <span class="bg-credit" aria-hidden="true">Fondo: Mario Vargas Llosa y Carmen Balcells</span>
+
+      <div class="container section-inner">
+        <div class="youtube-showcase">
+          <div class="section-header">
+            <div>
+              <span class="section-index">05 · Archivo audiovisual externo</span>
+              <h2 class="section-title">Obras inspiradoras y enlaces en YouTube</h2>
+              <p class="section-desc">
+                Recursos audiovisuales complementarios para profundizar en la lectura no lineal, el Boom latinoamericano y la poesía combinatoria.
+              </p>
+            </div>
+            <span class="audio-source-tag">Enlaces externos · YouTube</span>
           </div>
+
+          <div class="youtube-grid" id="youtube-grid"></div>
         </div>
       </div>
     </section>

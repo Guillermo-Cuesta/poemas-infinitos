@@ -1,25 +1,25 @@
 /* ==========================================================================
    Poemas infinitos — Nocturnal Literary Editorial Stylesheet
-   Responsive for Desktop, Tablet, and Mobile
+   Full-bleed writer section backdrops + Desktop & Mobile responsiveness
    ========================================================================== */
 
 :root {
   --bg-deep: #0c1113;
-  --bg-surface: #131a1c;
-  --bg-elevated: #192225;
-  --bg-card: rgba(25, 34, 37, 0.74);
-  --bg-card-hover: rgba(33, 45, 49, 0.9);
+  --bg-surface: rgba(16, 22, 25, 0.84);
+  --bg-elevated: rgba(23, 32, 35, 0.9);
+  --bg-card: rgba(20, 28, 31, 0.82);
+  --bg-card-hover: rgba(30, 42, 46, 0.92);
 
-  --text-primary: #f0e7d6;
-  --text-secondary: #c5b9a3;
-  --text-muted: #8a9696;
+  --text-primary: #f2ead9;
+  --text-secondary: #cfc3ad;
+  --text-muted: #9aa7a7;
 
   --accent-gold: #c8a472;
-  --accent-gold-soft: rgba(200, 164, 114, 0.14);
-  --accent-gold-border: rgba(200, 164, 114, 0.34);
+  --accent-gold-soft: rgba(200, 164, 114, 0.16);
+  --accent-gold-border: rgba(200, 164, 114, 0.38);
 
-  --border-subtle: rgba(240, 231, 214, 0.1);
-  --border-dashed: rgba(240, 231, 214, 0.22);
+  --border-subtle: rgba(242, 234, 217, 0.12);
+  --border-dashed: rgba(242, 234, 217, 0.24);
 
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -29,9 +29,8 @@
   --radius-md: 12px;
   --radius-lg: 18px;
 
-  --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.55);
   --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-med: 340ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -52,10 +51,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 18% 12%, rgba(200, 164, 114, 0.06), transparent 40%),
-    radial-gradient(circle at 82% 55%, rgba(65, 92, 95, 0.12), transparent 45%),
-    var(--bg-deep);
+  background-color: var(--bg-deep);
   overflow-x: hidden;
 }
 
@@ -80,72 +76,6 @@ body {
 }
 
 /* ==========================================================================
-   Desktop-only Side Margin Literary Portraits
-   ========================================================================== */
-
-.side-gallery {
-  display: none;
-}
-
-@media (min-width: 1460px) {
-  .side-gallery {
-    position: fixed;
-    top: 18vh;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    gap: 14rem;
-    width: 136px;
-    pointer-events: none;
-  }
-
-  .side-gallery-left {
-    left: max(1.25rem, calc((100vw - 1120px) / 2 - 165px));
-  }
-
-  .side-gallery-right {
-    right: max(1.25rem, calc((100vw - 1120px) / 2 - 165px));
-    top: 30vh;
-  }
-
-  .side-portrait {
-    margin: 0;
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 700ms ease, transform 700ms ease;
-    background: rgba(19, 26, 28, 0.72);
-    border: 1px dashed var(--border-dashed);
-    border-radius: var(--radius-md);
-    padding: 0.45rem;
-    box-shadow: var(--shadow-soft);
-  }
-
-  .side-portrait.is-visible {
-    opacity: 0.78;
-    transform: translateY(0);
-  }
-
-  .side-portrait img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border-radius: var(--radius-sm);
-    filter: sepia(0.35) contrast(1.08) brightness(0.84);
-  }
-
-  .side-portrait figcaption {
-    margin-top: 0.4rem;
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 0.82rem;
-    line-height: 1.2;
-    color: var(--text-secondary);
-    text-align: center;
-  }
-}
-
-/* ==========================================================================
    Header & Responsive Navigation
    ========================================================================== */
 
@@ -155,7 +85,7 @@ body {
   z-index: 60;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  background: rgba(12, 17, 19, 0.84);
+  background: rgba(12, 17, 19, 0.88);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -191,13 +121,13 @@ body {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 1.35rem;
+  gap: 1.2rem;
 }
 
 .main-nav a {
   color: var(--text-secondary);
   text-decoration: none;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 400;
   padding-block: 0.35rem;
   transition: color var(--transition-fast);
@@ -226,10 +156,9 @@ body {
   height: 2px;
   background: var(--text-primary);
   border-radius: 2px;
-  transition: transform var(--transition-fast), opacity var(--transition-fast);
 }
 
-@media (max-width: 820px) {
+@media (max-width: 900px) {
   .nav-toggle {
     display: inline-flex;
   }
@@ -271,12 +200,12 @@ body {
 
 .hero {
   position: relative;
-  min-height: clamp(500px, 78vh, 760px);
+  min-height: clamp(500px, 80vh, 760px);
   display: flex;
   align-items: flex-end;
-  padding-block: 4.5rem 3.5rem;
+  padding-block: 4.5rem 3.75rem;
   overflow: hidden;
-  border-bottom: 1px dashed var(--border-dashed);
+  border-bottom: 2px solid var(--accent-gold-border);
 }
 
 .hero-media {
@@ -290,7 +219,7 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center 28%;
-  filter: contrast(1.04) brightness(0.75);
+  filter: contrast(1.04) brightness(0.76);
   transform: scale(1.02);
 }
 
@@ -350,7 +279,91 @@ body {
 }
 
 /* ==========================================================================
-   Buttons & Chips (Touch-friendly)
+   Full-bleed Section Backdrops & Clear Chapter Transitions
+   ========================================================================== */
+
+.section {
+  position: relative;
+  padding-block: clamp(4.25rem, 7.5vw, 6.5rem);
+  overflow: hidden;
+  border-bottom: 2px solid rgba(200, 164, 114, 0.22);
+}
+
+.section-with-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(220px, 45%);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+  z-index: 3;
+}
+
+.section-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center 22%;
+  background-repeat: no-repeat;
+  filter: sepia(0.38) contrast(1.06) brightness(0.6);
+  transform: scale(1.03);
+}
+
+@media (min-width: 900px) {
+  .section-bg {
+    background-attachment: fixed;
+  }
+}
+
+.section-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(11, 16, 18, 0.9) 0%, rgba(11, 16, 18, 0.68) 45%, rgba(11, 16, 18, 0.92) 100%),
+    radial-gradient(circle at 20% 30%, rgba(12, 17, 19, 0.25), rgba(10, 14, 16, 0.72));
+}
+
+.section-scrim-warm {
+  background:
+    linear-gradient(180deg, rgba(16, 14, 12, 0.92) 0%, rgba(22, 18, 14, 0.76) 50%, rgba(12, 17, 19, 0.95) 100%);
+}
+
+.section-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.bg-credit {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 0.9rem;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: rgba(242, 234, 217, 0.55);
+  background: rgba(12, 17, 19, 0.62);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 234, 217, 0.12);
+}
+
+.glass-panel {
+  background: rgba(14, 20, 22, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ==========================================================================
+   Buttons & Chips
    ========================================================================== */
 
 .btn {
@@ -389,34 +402,34 @@ body {
 }
 
 .btn-secondary {
-  background: rgba(240, 231, 214, 0.08);
+  background: rgba(240, 231, 214, 0.1);
   color: var(--text-primary);
   border-color: var(--border-subtle);
   backdrop-filter: blur(8px);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: rgba(240, 231, 214, 0.15);
+  background: rgba(240, 231, 214, 0.18);
   border-color: var(--accent-gold-border);
 }
 
 .btn-ghost,
 .btn-ghost-light {
-  background: transparent;
+  background: rgba(12, 17, 19, 0.45);
   color: var(--text-secondary);
   border-color: var(--border-subtle);
 }
 
 .btn-ghost-light {
   color: var(--text-primary);
-  border-color: rgba(240, 231, 214, 0.22);
+  border-color: rgba(240, 231, 214, 0.25);
 }
 
 .btn-ghost:hover:not(:disabled),
 .btn-ghost-light:hover:not(:disabled) {
   color: var(--text-primary);
   border-color: var(--border-dashed);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .btn:disabled {
@@ -425,13 +438,8 @@ body {
 }
 
 /* ==========================================================================
-   Sections & Manifesto
+   Manifesto & Section Headers
    ========================================================================== */
-
-.section {
-  padding-block: clamp(3.5rem, 6.5vw, 6rem);
-  border-bottom: 1px solid var(--border-subtle);
-}
 
 .section-index {
   display: inline-block;
@@ -453,7 +461,7 @@ body {
 .manifesto-label h2 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 2rem;
+  font-size: 2.1rem;
   font-weight: 600;
 }
 
@@ -483,10 +491,6 @@ body {
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
-/* ==========================================================================
-   Section Headers
-   ========================================================================== */
-
 .section-header {
   display: flex;
   flex-wrap: wrap;
@@ -502,6 +506,7 @@ body {
   font-size: clamp(2rem, 4.2vw, 3rem);
   font-weight: 600;
   line-height: 1.08;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
 }
 
 .section-desc {
@@ -512,6 +517,7 @@ body {
 
 .order-badge-box {
   background: var(--bg-elevated);
+  backdrop-filter: blur(10px);
   border: 1px dashed var(--accent-gold-border);
   padding: 0.85rem 1.15rem;
   border-radius: var(--radius-md);
@@ -552,6 +558,7 @@ body {
   gap: 1rem 1.25rem;
   padding: 1rem 1.15rem;
   background: var(--bg-surface);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   margin-bottom: 1.5rem;
@@ -575,7 +582,7 @@ body {
 .chip,
 .view-btn {
   min-height: 36px;
-  background: transparent;
+  background: rgba(12, 17, 19, 0.5);
   color: var(--text-secondary);
   border: 1px solid var(--border-subtle);
   padding: 0.4rem 0.85rem;
@@ -603,7 +610,7 @@ body {
 .interaction-hint {
   margin: 0 0 1rem;
   font-size: 0.84rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .verse-list {
@@ -621,10 +628,11 @@ body {
   gap: 1.1rem;
   padding: 1rem 1.25rem;
   background: var(--bg-card);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   cursor: grab;
-  transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
 }
 
 .verse-item:hover {
@@ -700,7 +708,7 @@ body {
   justify-content: center;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--text-secondary);
   cursor: pointer;
   font-size: 0.9rem;
@@ -717,9 +725,9 @@ body {
   cursor: not-allowed;
 }
 
-/* Step-by-step Mode */
 .step-card {
   background: var(--bg-surface);
+  backdrop-filter: blur(12px);
   border: 1px dashed var(--accent-gold-border);
   border-radius: var(--radius-lg);
   padding: clamp(1.75rem, 5vw, 3.5rem);
@@ -764,7 +772,6 @@ body {
   height: 8px;
   border-radius: 50%;
   background: var(--border-dashed);
-  transition: all var(--transition-fast);
 }
 
 .step-dot.active {
@@ -772,7 +779,6 @@ body {
   transform: scale(1.3);
 }
 
-/* History Bar */
 .history-bar {
   margin-top: 1.5rem;
   padding-top: 1.25rem;
@@ -785,7 +791,7 @@ body {
 
 .history-label {
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .history-chips {
@@ -803,7 +809,6 @@ body {
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
   cursor: pointer;
-  transition: all var(--transition-fast);
 }
 
 .history-chip:hover {
@@ -812,11 +817,12 @@ body {
 }
 
 /* ==========================================================================
-   Poem 2: El otro lado del espejo (Audio + Stanzas)
+   Poem 2: El otro lado del espejo
    ========================================================================== */
 
 .audio-showcase {
   background: var(--bg-surface);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: clamp(1.2rem, 3vw, 1.75rem);
@@ -869,7 +875,6 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  transition: border-color var(--transition-fast);
 }
 
 .audio-card.is-playing {
@@ -913,9 +918,7 @@ body {
   opacity: 0.25;
 }
 
-.audio-card.is-playing .audio-eq {
-  opacity: 1;
-}
+.audio-card.is-playing .audio-eq { opacity: 1; }
 
 .audio-eq span {
   width: 3px;
@@ -953,9 +956,7 @@ body {
   align-self: flex-start;
 }
 
-.audio-drive-link:hover {
-  color: var(--accent-gold);
-}
+.audio-drive-link:hover { color: var(--accent-gold); }
 
 .stanzas-toolbar {
   display: flex;
@@ -966,6 +967,7 @@ body {
   margin-bottom: 1.25rem;
   padding: 0.85rem 1.1rem;
   background: var(--bg-surface);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
 }
@@ -986,6 +988,7 @@ body {
 
 .stanza-card {
   background: var(--bg-card);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 1.3rem;
@@ -993,7 +996,6 @@ body {
   flex-direction: column;
   justify-content: space-between;
   gap: 1rem;
-  transition: border-color var(--transition-fast), background var(--transition-fast);
 }
 
 .stanza-card:hover {
@@ -1034,7 +1036,7 @@ body {
   width: 100%;
   min-height: 40px;
   text-align: left;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   padding: 0.5rem 0.8rem;
@@ -1044,7 +1046,6 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  transition: all var(--transition-fast);
 }
 
 .stanza-toggle:hover {
@@ -1064,7 +1065,8 @@ body {
 .resource-note {
   margin-top: 1.75rem;
   padding: 1.25rem 1.4rem;
-  background: var(--accent-gold-soft);
+  background: rgba(24, 21, 16, 0.86);
+  backdrop-filter: blur(10px);
   border: 1px dashed var(--accent-gold-border);
   border-radius: var(--radius-md);
 }
@@ -1086,7 +1088,7 @@ body {
 }
 
 /* ==========================================================================
-   Section 03: Árbol de versos (Branching Tree)
+   Section 03: Árbol de versos
    ========================================================================== */
 
 .tree-actions {
@@ -1105,14 +1107,13 @@ body {
 .tree-branch-panel,
 .tree-result-panel {
   background: var(--bg-surface);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: clamp(1.2rem, 3vw, 1.65rem);
 }
 
-.tree-step-indicator {
-  margin-bottom: 1rem;
-}
+.tree-step-indicator { margin-bottom: 1rem; }
 
 .tree-level-badge {
   display: inline-block;
@@ -1125,10 +1126,7 @@ body {
   border-radius: 999px;
 }
 
-.tree-choices {
-  display: grid;
-  gap: 0.85rem;
-}
+.tree-choices { display: grid; gap: 0.85rem; }
 
 .tree-branch-btn {
   width: 100%;
@@ -1139,10 +1137,10 @@ body {
   padding: 1rem 1.15rem;
   cursor: pointer;
   color: var(--text-primary);
-  transition: all var(--transition-fast);
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  transition: all var(--transition-fast);
 }
 
 .tree-branch-btn:hover {
@@ -1219,7 +1217,7 @@ body {
 }
 
 /* ==========================================================================
-   Section 04: Referentes Literarios & YouTube
+   Section 04: Referentes Literarios
    ========================================================================== */
 
 .authors-grid {
@@ -1230,6 +1228,7 @@ body {
 
 .author-card {
   background: var(--bg-card);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -1281,40 +1280,41 @@ body {
 }
 
 .sources-caption {
-  margin: 0.9rem 0 0;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  margin: 1rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
 }
 
-.sources-caption a {
-  color: var(--accent-gold);
-}
+.sources-caption a { color: var(--accent-gold); }
 
-.youtube-block {
-  margin-top: 2.75rem;
-}
+/* ==========================================================================
+   Section 05: Obras inspiradoras y enlaces en YouTube (Distinct Framed Showcase)
+   ========================================================================== */
 
-.subsection-title {
-  margin: 0 0 1.15rem;
-  font-family: var(--font-serif);
-  font-size: 1.65rem;
-  font-weight: 600;
+.youtube-showcase {
+  background: rgba(20, 17, 14, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--accent-gold-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  box-shadow: var(--shadow-soft);
 }
 
 .youtube-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1rem;
+  gap: 1.1rem;
 }
 
 .youtube-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.85rem;
-  padding: 1.2rem;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  gap: 0.9rem;
+  padding: 1.3rem;
+  background: rgba(31, 26, 21, 0.88);
+  border: 1px solid rgba(200, 164, 114, 0.25);
   border-radius: var(--radius-md);
   text-decoration: none;
   color: inherit;
@@ -1323,7 +1323,7 @@ body {
 
 .youtube-card:hover {
   border-color: var(--accent-gold);
-  background: var(--bg-card-hover);
+  background: rgba(42, 35, 28, 0.95);
   transform: translateY(-2px);
 }
 
@@ -1337,21 +1337,21 @@ body {
 }
 
 .yt-title {
-  margin: 0.35rem 0 0;
+  margin: 0.4rem 0 0;
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.28rem;
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .yt-desc {
-  margin: 0.3rem 0 0;
-  font-size: 0.85rem;
+  margin: 0.35rem 0 0;
+  font-size: 0.86rem;
   color: var(--text-secondary);
 }
 
 .yt-cta {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--accent-gold);
   font-weight: 500;
 }
@@ -1362,6 +1362,7 @@ body {
 
 .site-footer {
   padding-block: 2.5rem;
+  background: var(--bg-deep);
 }
 
 .footer-inner {
@@ -1389,7 +1390,6 @@ body {
   position: fixed;
   bottom: 1.25rem;
   right: 1.25rem;
-  left: auto;
   z-index: 90;
   background: var(--bg-elevated);
   border: 1px solid var(--accent-gold);
@@ -1457,8 +1457,10 @@ body {
     justify-content: flex-end;
   }
 
-  .step-controls {
-    gap: 0.75rem;
+  .bg-credit {
+    position: static;
+    display: inline-block;
+    margin: 1.25rem 0 0 1rem;
   }
 
   .toast {

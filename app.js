@@ -135,18 +135,18 @@ const TEAM_AUTHORS = [
     photoScale: 1
   },
   {
-    name: 'Esteban Páez',
-    role: 'Estudiante de Humanidades y Lengua Castellana',
-    university: 'Universidad Distrital Francisco José de Caldas',
-    image: 'assets/team/esteban-paez.jpg',
-    photoPosition: 'center 20%',
-    photoScale: 1
-  },
-  {
     name: 'Melany Franco',
     role: 'Estudiante de Humanidades y Lengua Castellana',
     university: 'Universidad Distrital Francisco José de Caldas',
     image: 'assets/team/melany-franco.jpg',
+    photoPosition: 'center 20%',
+    photoScale: 1
+  },
+  {
+    name: 'Esteban Páez',
+    role: 'Estudiante de Humanidades y Lengua Castellana',
+    university: 'Universidad Distrital Francisco José de Caldas',
+    image: 'assets/team/esteban-paez.jpg',
     photoPosition: 'center 20%',
     photoScale: 1
   }

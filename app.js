@@ -191,7 +191,10 @@ const state = {
   stepIndex: 0,
   history: [],
   draggedIndex: null,
-  stanzaMode: 'original', // 'original' | 'silencio'
+  stanzaOrder: [1, 2, 3, 4, 5, 6, 7, 8],
+  stanzaView: 'list', // 'list' | 'tree'
+  stanzaTreeOrder: [],
+  draggedStanzaIndex: null,
   treePath: []
 };
 
@@ -217,9 +220,21 @@ const els = {
   historyBar: document.getElementById('history-bar'),
   historyChips: document.getElementById('history-chips'),
   audioGrid: document.getElementById('audio-grid'),
+  stanzasListContainer: document.getElementById('stanzas-list-container'),
+  stanzasTreeContainer: document.getElementById('stanzas-tree-container'),
   stanzasGrid: document.getElementById('stanzas-grid'),
   stanzasOrderCode: document.getElementById('stanzas-order-code'),
   stanzaModeBtns: document.querySelectorAll('.chip[data-stanza-mode]'),
+  btnShuffleStanzas: document.getElementById('btn-shuffle-stanzas'),
+  btnStanzaViewList: document.getElementById('stanza-view-list'),
+  btnStanzaViewTree: document.getElementById('stanza-view-tree'),
+  stanzaTreeProgress: document.getElementById('stanza-tree-progress'),
+  stanzaTreeNodes: document.getElementById('stanza-tree-nodes'),
+  stanzaTreeEmpty: document.getElementById('stanza-tree-empty'),
+  stanzaTreeOptions: document.getElementById('stanza-tree-options'),
+  btnStanzaTreeBack: document.getElementById('btn-stanza-tree-back'),
+  btnStanzaTreeReset: document.getElementById('btn-stanza-tree-reset'),
+  btnStanzaTreeCopy: document.getElementById('btn-stanza-tree-copy'),
   treeLevelBadge: document.getElementById('tree-level-badge'),
   treeChoices: document.getElementById('tree-choices'),
   treePoemPreview: document.getElementById('tree-poem-preview'),
@@ -527,28 +542,69 @@ function renderPoem2Audios() {
   });
 }
 
-function renderPoem2Stanzas() {
-  const ordered = state.stanzaMode === 'silencio'
-    ? [...POEM2_STANZAS].reverse()
-    : POEM2_STANZAS;
+function getStanzaById(id) {
+  return POEM2_STANZAS.find((s) => s.id === id);
+}
 
-  els.stanzasOrderCode.textContent = ordered.map((s) => s.id).join(' · ');
+function moveStanza(fromIdx, toIdx) {
+  if (toIdx < 0 || toIdx >= state.stanzaOrder.length) return;
+  const next = [...state.stanzaOrder];
+  const [moved] = next.splice(fromIdx, 1);
+  next.splice(toIdx, 0, moved);
+  state.stanzaOrder = next;
+  renderPoem2Stanzas();
+}
+
+function setStanzaView(view) {
+  state.stanzaView = view;
+  const isList = view === 'list';
+  els.stanzasListContainer.hidden = !isList;
+  els.stanzasTreeContainer.hidden = isList;
+  els.btnStanzaViewList.classList.toggle('active', isList);
+  els.btnStanzaViewList.setAttribute('aria-pressed', String(isList));
+  els.btnStanzaViewTree.classList.toggle('active', !isList);
+  els.btnStanzaViewTree.setAttribute('aria-pressed', String(!isList));
+  if (isList) {
+    renderPoem2Stanzas();
+  } else {
+    renderPoem2Tree();
+  }
+}
+
+function renderPoem2Stanzas() {
+  const originalIds = [1, 2, 3, 4, 5, 6, 7, 8];
+  const reverseIds = [8, 7, 6, 5, 4, 3, 2, 1];
+
+  els.stanzasOrderCode.textContent = formatOrder(state.stanzaOrder);
   els.stanzaModeBtns.forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.stanzaMode === state.stanzaMode);
+    const mode = btn.dataset.stanzaMode;
+    const isMatch =
+      (mode === 'original' && arraysEqual(state.stanzaOrder, originalIds)) ||
+      (mode === 'silencio' && arraysEqual(state.stanzaOrder, reverseIds));
+    btn.classList.toggle('active', isMatch);
   });
 
   els.stanzasGrid.innerHTML = '';
 
-  ordered.forEach((stanza) => {
+  state.stanzaOrder.forEach((stanzaId, idx) => {
+    const stanza = getStanzaById(stanzaId);
     const card = document.createElement('article');
     card.className = 'stanza-card';
+    card.draggable = true;
+    card.dataset.index = idx;
 
     const interpId = `interp-${stanza.id}`;
     card.innerHTML = `
       <div>
         <div class="stanza-header">
-          <span class="stanza-num">Apartado 0${stanza.id}</span>
-          <span class="stanza-symbol">${stanza.symbol}</span>
+          <div class="stanza-header-left">
+            <span class="stanza-num">Verso 0${stanza.id}</span>
+            <span class="stanza-symbol">${stanza.symbol}</span>
+          </div>
+          <div class="stanza-move-controls">
+            <button type="button" class="stanza-move-btn" data-dir="-1" aria-label="Mover antes Verso ${stanza.id}" ${idx === 0 ? 'disabled' : ''}>↑</button>
+            <button type="button" class="stanza-move-btn" data-dir="1" aria-label="Mover después Verso ${stanza.id}" ${idx === state.stanzaOrder.length - 1 ? 'disabled' : ''}>↓</button>
+          </div>
         </div>
         <p class="stanza-lines">${stanza.lines}</p>
       </div>
@@ -563,6 +619,32 @@ function renderPoem2Stanzas() {
       </div>
     `;
 
+    card.querySelectorAll('.stanza-move-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        moveStanza(idx, idx + Number(btn.dataset.dir));
+      });
+    });
+
+    card.addEventListener('dragstart', (e) => {
+      state.draggedStanzaIndex = idx;
+      card.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+
+    card.addEventListener('dragend', () => {
+      state.draggedStanzaIndex = null;
+      card.classList.remove('dragging');
+    });
+
+    card.addEventListener('dragover', (e) => e.preventDefault());
+
+    card.addEventListener('drop', (e) => {
+      e.preventDefault();
+      if (state.draggedStanzaIndex !== null && state.draggedStanzaIndex !== idx) {
+        moveStanza(state.draggedStanzaIndex, idx);
+      }
+    });
+
     const toggleBtn = card.querySelector('.stanza-toggle');
     const interpBox = card.querySelector(`#${interpId}`);
     const arrow = card.querySelector('.toggle-arrow');
@@ -575,6 +657,59 @@ function renderPoem2Stanzas() {
     });
 
     els.stanzasGrid.appendChild(card);
+  });
+}
+
+function renderPoem2Tree() {
+  const chosen = state.stanzaTreeOrder;
+  const remaining = POEM2_STANZAS.filter((s) => !chosen.includes(s.id));
+
+  els.stanzaTreeProgress.textContent = `${chosen.length} de 8 versos anexados`;
+  els.stanzasOrderCode.textContent = chosen.length ? formatOrder(chosen) : '—';
+  els.btnStanzaTreeBack.disabled = chosen.length === 0;
+  els.btnStanzaTreeCopy.disabled = chosen.length === 0;
+  els.stanzaTreeEmpty.hidden = chosen.length > 0;
+
+  // Render trunk nodes
+  els.stanzaTreeNodes.innerHTML = '';
+  chosen.forEach((stanzaId, idx) => {
+    const stanza = getStanzaById(stanzaId);
+    const li = document.createElement('li');
+    li.className = 'stanza-tree-node';
+    li.innerHTML = `
+      <div class="stanza-tree-node-meta">Rama ${idx + 1} · Verso 0${stanza.id} (${stanza.symbol})</div>
+      <p class="stanza-tree-node-lines">${stanza.lines}</p>
+    `;
+    els.stanzaTreeNodes.appendChild(li);
+  });
+
+  // Render available branches to annex
+  els.stanzaTreeOptions.innerHTML = '';
+  if (remaining.length === 0) {
+    const doneMsg = document.createElement('div');
+    doneMsg.className = 'tree-complete-box';
+    doneMsg.innerHTML = `<p>Has conectado los 8 versos de «El otro lado del espejo» en tu propio árbol de lectura.</p>`;
+    els.stanzaTreeOptions.appendChild(doneMsg);
+    return;
+  }
+
+  remaining.forEach((stanza) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'stanza-branch-option';
+    const firstLine = stanza.lines.split('\n')[0];
+    btn.innerHTML = `
+      <div class="stanza-branch-option-meta">
+        <span>Verso 0${stanza.id} · ${stanza.symbol}</span>
+        <span>+ Anexar rama</span>
+      </div>
+      <div class="stanza-branch-option-preview">${firstLine}...</div>
+    `;
+    btn.addEventListener('click', () => {
+      state.stanzaTreeOrder.push(stanza.id);
+      renderPoem2Tree();
+    });
+    els.stanzaTreeOptions.appendChild(btn);
   });
 }
 
@@ -736,12 +871,46 @@ function init() {
     }
   });
 
-  // Poem 2 stanza mode toggle
+  // Poem 2 stanza mode & tree controls
   els.stanzaModeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.stanzaMode = btn.dataset.stanzaMode;
-      renderPoem2Stanzas();
+      state.stanzaOrder = btn.dataset.stanzaMode === 'silencio'
+        ? [8, 7, 6, 5, 4, 3, 2, 1]
+        : [1, 2, 3, 4, 5, 6, 7, 8];
+      setStanzaView('list');
     });
+  });
+
+  els.btnShuffleStanzas.addEventListener('click', () => {
+    state.stanzaOrder = shuffleOrder(state.stanzaOrder);
+    setStanzaView('list');
+  });
+
+  els.btnStanzaViewList.addEventListener('click', () => setStanzaView('list'));
+  els.btnStanzaViewTree.addEventListener('click', () => setStanzaView('tree'));
+
+  els.btnStanzaTreeBack.addEventListener('click', () => {
+    if (state.stanzaTreeOrder.length > 0) {
+      state.stanzaTreeOrder.pop();
+      renderPoem2Tree();
+    }
+  });
+
+  els.btnStanzaTreeReset.addEventListener('click', () => {
+    state.stanzaTreeOrder = [];
+    renderPoem2Tree();
+  });
+
+  els.btnStanzaTreeCopy.addEventListener('click', async () => {
+    if (!state.stanzaTreeOrder.length) return;
+    const body = state.stanzaTreeOrder.map((id) => getStanzaById(id).lines).join('\n\n');
+    const text = `El otro lado del espejo (Árbol: ${formatOrder(state.stanzaTreeOrder)})\n\n${body}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Árbol de «El otro lado del espejo» copiado al portapapeles.');
+    } catch {
+      showToast('No se pudo copiar automáticamente.');
+    }
   });
 
   // Tree controls

@@ -218,17 +218,53 @@
 
         <div class="stanzas-toolbar">
           <div class="stanzas-toolbar-info">
-            <span class="toolbar-label">Lectura de los 8 apartados:</span>
+            <span class="toolbar-label">Orden de los 8 versos:</span>
             <code id="stanzas-order-code" class="order-code-sm">1 · 2 · 3 · 4 · 5 · 6 · 7 · 8</code>
           </div>
           <div class="stanzas-toolbar-actions">
-            <button class="chip active" data-stanza-mode="original" type="button">Orden original (1–8)</button>
-            <button class="chip" data-stanza-mode="silencio" type="button">Iniciar en El silencio (8–1)</button>
+            <button class="chip active" data-stanza-mode="original" type="button">Original (1–8)</button>
+            <button class="chip" data-stanza-mode="silencio" type="button">Desde El silencio (8–1)</button>
+            <button id="btn-shuffle-stanzas" class="chip" type="button">↻ Mezclar versos</button>
+          </div>
+          <div class="toolbar-views" role="group" aria-label="Vista de El otro lado del espejo">
+            <button id="stanza-view-list" class="view-btn active" type="button" aria-pressed="true">Versos reordenables</button>
+            <button id="stanza-view-tree" class="view-btn" type="button" aria-pressed="false">Estilo árbol</button>
           </div>
         </div>
 
         <div class="stanzas-layout">
-          <div class="stanzas-grid" id="stanzas-grid"></div>
+          <div id="stanzas-list-container">
+            <p class="interaction-hint">
+              <span aria-hidden="true">↕</span> Reordena los 8 versos con las flechas ↑ ↓ (o arrastrando) o cambia a <strong>Estilo árbol</strong> para ir anexando cada verso rama por rama.
+            </p>
+            <div class="stanzas-grid" id="stanzas-grid"></div>
+          </div>
+
+          <div id="stanzas-tree-container" class="stanza-tree-stage" hidden>
+            <div class="stanza-tree-header">
+              <div>
+                <span id="stanza-tree-progress" class="tree-level-badge">0 de 8 versos anexados</span>
+                <p class="stanza-tree-hint">Elige el verso inicial y anexa nuevas ramas hasta completar los 8 versos (o los que desees).</p>
+              </div>
+              <div class="tree-actions">
+                <button id="btn-stanza-tree-back" class="btn btn-ghost btn-sm" type="button" disabled>← Quitar rama</button>
+                <button id="btn-stanza-tree-reset" class="btn btn-secondary btn-sm" type="button">Reiniciar</button>
+                <button id="btn-stanza-tree-copy" class="btn btn-primary btn-sm" type="button" disabled>Copiar árbol</button>
+              </div>
+            </div>
+
+            <div class="stanza-tree-workspace">
+              <div class="stanza-tree-trunk">
+                <h3 class="stanza-tree-col-title">Árbol construido</h3>
+                <ol id="stanza-tree-nodes" class="stanza-tree-nodes"></ol>
+                <p id="stanza-tree-empty" class="tree-empty-hint">Selecciona una primera rama para iniciar el árbol de «El otro lado del espejo».</p>
+              </div>
+              <div class="stanza-tree-branches">
+                <h3 class="stanza-tree-col-title">Ramas disponibles para anexar</h3>
+                <div id="stanza-tree-options" class="stanza-tree-options"></div>
+              </div>
+            </div>
+          </div>
 
           <aside class="resource-note" aria-label="Nota sobre la lectura">
             <span class="note-kicker">Un recurso interesante</span>

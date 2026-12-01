@@ -1023,7 +1023,184 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
   margin-bottom: 0.75rem;
+}
+
+.stanza-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.stanza-move-controls {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.stanza-move-btn {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.stanza-move-btn:hover:not(:disabled) {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.stanza-move-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* Poem 2 Tree Mode (Estilo árbol de los 8 versos) */
+.stanza-tree-stage {
+  background: var(--bg-surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.2rem, 3vw, 1.75rem);
+}
+
+.stanza-tree-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.stanza-tree-hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.stanza-tree-workspace {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .stanza-tree-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stanza-tree-col-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-gold);
+}
+
+.stanza-tree-nodes {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  border-left: 2px dashed var(--accent-gold-border);
+  display: grid;
+  gap: 0.9rem;
+}
+
+.stanza-tree-node {
+  position: relative;
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent-gold-border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.1rem;
+}
+
+.stanza-tree-node::before {
+  content: '';
+  position: absolute;
+  left: -1.25rem;
+  top: 1.35rem;
+  width: 1.25rem;
+  height: 2px;
+  background: var(--accent-gold);
+}
+
+.stanza-tree-node::after {
+  content: '';
+  position: absolute;
+  left: calc(-1.25rem - 5px);
+  top: calc(1.35rem - 4px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+}
+
+.stanza-tree-node-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-gold);
+  margin-bottom: 0.35rem;
+}
+
+.stanza-tree-node-lines {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.45;
+  white-space: pre-line;
+  color: var(--text-primary);
+}
+
+.stanza-tree-options {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.stanza-branch-option {
+  width: 100%;
+  text-align: left;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.stanza-branch-option:hover {
+  border-color: var(--accent-gold);
+  background: var(--bg-card-hover);
+  transform: translateX(3px);
+}
+
+.stanza-branch-option-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-gold);
+  margin-bottom: 0.3rem;
+}
+
+.stanza-branch-option-preview {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  line-height: 1.38;
+  color: var(--text-secondary);
 }
 
 .stanza-num {

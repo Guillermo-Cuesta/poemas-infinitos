@@ -38,9 +38,10 @@
         <a href="#manifiesto">Manifiesto</a>
         <a href="#la-ciudad">La ciudad</a>
         <a href="#el-otro-lado">El otro lado</a>
-        <a href="#arbol-versos">Árbol de versos</a>
+        <a href="#arbol-versos">Árbol</a>
+        <a href="#comunidad">Comunidad</a>
         <a href="#referentes">Referentes</a>
-        <a href="#obras-inspiradoras">Obras y YouTube</a>
+        <a href="#autores-pagina">Autores</a>
       </nav>
     </div>
   </header>
@@ -98,6 +99,42 @@
           <blockquote class="manifesto-quote">
             No existe un único orden.
           </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video: Cómo hacer poesía (reproducción en la página) -->
+    <section id="como-hacer-poesia" class="section section-video-embed">
+      <div class="container section-inner">
+        <div class="video-embed-card">
+          <div class="section-header">
+            <div class="section-header-card">
+              <span class="section-index">Recurso audiovisual · Cómo hacer poesía</span>
+              <h2 class="section-title">¿Cómo hacer poesía?</h2>
+              <p class="section-desc">
+                Mira este video directamente aquí para explorar ideas sobre la creación poética antes de recorrer e intervenir los poemas.
+              </p>
+            </div>
+            <a
+              class="btn btn-secondary"
+              href="https://www.youtube.com/watch?v=oHDn9SjoieE&t=34s"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver en YouTube ↗
+            </a>
+          </div>
+
+          <div class="video-frame-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/oHDn9SjoieE?start=34&rel=0"
+              title="Cómo hacer poesía"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
         </div>
       </div>
     </section>
@@ -320,6 +357,74 @@
             </p>
           </div>
         </div>
+
+        <!-- Audios del Árbol de versos (Google Drive) -->
+        <div class="audio-showcase tree-audio-showcase" aria-labelledby="tree-audio-heading">
+          <div class="audio-showcase-header">
+            <div>
+              <h3 id="tree-audio-heading">Audios · Árbol de versos</h3>
+              <p class="audio-subtitle">
+                Tres registros sonoros que acompañan esta exploración experimental, alojados en Google Drive.
+              </p>
+            </div>
+            <span class="audio-source-tag">Archivos de Google Drive</span>
+          </div>
+          <div class="audio-grid" id="tree-audio-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Poemas de la comunidad (Publicar y ver máximo 5 + Ver más) -->
+    <section id="comunidad" class="section section-community">
+      <div class="container section-inner">
+        <div class="section-header">
+          <div class="section-header-card">
+            <span class="section-index">Espacio participativo</span>
+            <h2 class="section-title">Poemas de la comunidad</h2>
+            <p class="section-desc">
+              Comparte tus propios versos de forma abierta o anónima. Se muestran los 5 más recientes y puedes desplegar el archivo completo con <strong>Ver más</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="community-layout">
+          <form id="community-form" class="community-form">
+            <h3 class="community-form-title">Publicar un poema</h3>
+
+            <div class="form-field">
+              <label for="poem-title-input">Título (opcional)</label>
+              <input id="poem-title-input" type="text" maxlength="80" placeholder="Ej. Nocturno en la séptima" />
+            </div>
+
+            <div class="form-field">
+              <label for="poem-author-input">Tu nombre</label>
+              <input id="poem-author-input" type="text" maxlength="60" placeholder="Ej. Sofía Ramírez" />
+              <label class="checkbox-label">
+                <input id="poem-anon-checkbox" type="checkbox" />
+                <span>Publicar como <strong>Anónimo</strong></span>
+              </label>
+            </div>
+
+            <div class="form-field">
+              <label for="poem-body-input">Versos del poema *</label>
+              <textarea id="poem-body-input" rows="5" required maxlength="800" placeholder="Escribe aquí tus versos..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Publicar poema</button>
+            <p class="form-note">Los poemas que publiques se guardan en este navegador y aparecen al instante en la lista.</p>
+          </form>
+
+          <div class="community-feed-wrap">
+            <div class="community-feed-header">
+              <h3>Poemas compartidos</h3>
+              <span id="community-count-badge" class="audio-source-tag">0 poemas</span>
+            </div>
+            <div id="community-list" class="community-list"></div>
+            <div id="community-more-wrap" class="community-more-wrap" hidden>
+              <button id="btn-community-toggle" type="button" class="btn btn-secondary">Ver más</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -379,6 +484,23 @@
         </div>
       </div>
     </section>
+
+    <!-- Sección final: Autores de la página (Universidad Distrital) -->
+    <section id="autores-pagina" class="section section-team">
+      <div class="container section-inner">
+        <div class="section-header">
+          <div class="section-header-card">
+            <span class="section-index">Créditos del proyecto</span>
+            <h2 class="section-title">Autores de la página</h2>
+            <p class="section-desc">
+              Proyecto literario e interactivo desarrollado por estudiantes de la <strong>Universidad Distrital Francisco José de Caldas</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="team-grid" id="team-grid"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -394,7 +516,7 @@
       <div class="legal-notice" role="contentinfo" aria-label="Aviso de derechos de autor y uso académico">
         <p class="legal-badge">Proyecto académico y cultural · Sin ánimo de lucro</p>
         <p class="legal-text">
-          <strong>Derechos de autor y créditos:</strong> Esta plataforma web es un proyecto educativo y literario <strong>sin fines comerciales ni ánimo de lucro</strong>. Los poemas (<em>«La ciudad también sabe perderse»</em> y <em>«El otro lado del espejo»</em>), la portada oficial y los registros sonoros pertenecen a los autores del proyecto. Las fotografías de escritores del Boom latinoamericano se incluyen exclusivamente con fines ilustrativos y pedagógicos, citando su fuente de referencia en
+          <strong>Derechos de autor y créditos:</strong> Esta plataforma web es un proyecto educativo y literario <strong>sin fines comerciales ni ánimo de lucro</strong>, realizado por <strong>Eduim Mora, Esteban Páez y Melany Franco</strong> (estudiantes de la Universidad Distrital Francisco José de Caldas). Los poemas (<em>«La ciudad también sabe perderse»</em> y <em>«El otro lado del espejo»</em>), la portada oficial y los registros sonoros pertenecen a los autores del proyecto. Las fotografías de escritores del Boom latinoamericano se incluyen exclusivamente con fines ilustrativos y pedagógicos, citando su fuente de referencia en
           <a href="https://www.bbc.com/mundo/articles/c5yrp2826pgo" target="_blank" rel="noopener noreferrer">BBC Mundo</a>
           y reconociendo la titularidad de sus respectivos fotógrafos y archivos originales. Los enlaces externos a YouTube redirigen directamente a sus canales y publicaciones originales. Tipografías abiertas vía Google Fonts (SIL OFL / Apache 2.0).
         </p>

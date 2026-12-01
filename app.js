@@ -98,6 +98,88 @@ const POEM2_AUDIOS = [
   }
 ];
 
+const TREE_AUDIOS = [
+  {
+    id: 'a1',
+    title: 'Árbol de versos 1',
+    description: 'Primer registro sonoro de lectura ramificada para la exploración experimental.',
+    focus: 'Árbol de versos · Audio 01',
+    src: 'assets/audio/arbol-1.ogg',
+    driveUrl: 'https://drive.google.com/file/d/1eqjqwBBjKkDrOxk2Wi4yg9i0b387LbtY/view'
+  },
+  {
+    id: 'a2',
+    title: 'Árbol de versos 2',
+    description: 'Segundo registro sonoro que explora otro recorrido entre ramas poéticas.',
+    focus: 'Árbol de versos · Audio 02',
+    src: 'assets/audio/arbol-2.ogg',
+    driveUrl: 'https://drive.google.com/file/d/1V497S16_78cPqB-p3n0jPr8El0CRNfeU/view'
+  },
+  {
+    id: 'a3',
+    title: 'Árbol de versos 3',
+    description: 'Tercer registro sonoro para contrastar ritmo, tono y sentido en el árbol.',
+    focus: 'Árbol de versos · Audio 03',
+    src: 'assets/audio/arbol-3.ogg',
+    driveUrl: 'https://drive.google.com/file/d/1U2ZS4JM1Ol7xEX4Tid62w_2ePl_JQMGz/view'
+  }
+];
+
+const TEAM_AUTHORS = [
+  {
+    name: 'Eduim Mora',
+    role: 'Estudiante de Humanidades y Lengua Castellana',
+    university: 'Universidad Distrital Francisco José de Caldas',
+    image: 'assets/team/eduim-mora.jpg'
+  },
+  {
+    name: 'Esteban Páez',
+    role: 'Estudiante de Humanidades y Lengua Castellana',
+    university: 'Universidad Distrital Francisco José de Caldas',
+    image: 'assets/team/esteban-paez.jpg'
+  },
+  {
+    name: 'Melany Franco',
+    role: 'Estudiante de Humanidades y Lengua Castellana',
+    university: 'Universidad Distrital Francisco José de Caldas',
+    image: 'assets/team/melany-franco.jpg'
+  }
+];
+
+const COMMUNITY_STORAGE_KEY = 'poemas_infinitos_comunidad_v1';
+const DEFAULT_COMMUNITY_POEMS = [
+  {
+    title: 'Mapa de lluvia',
+    author: 'Anónimo',
+    body: 'Si cambias el primer verso de lugar,\nla calle vuelve a empezar desde tu nombre.'
+  },
+  {
+    title: 'Espejo de bolsillo',
+    author: 'Camila V.',
+    body: 'Guardé un reloj sin agujas\npara no medir la distancia entre tus pasos.'
+  },
+  {
+    title: 'Ventana abierta',
+    author: 'Anónimo',
+    body: 'El pájaro no temía al cielo;\ntemía olvidar el ruido de su propia rama.'
+  },
+  {
+    title: 'La séptima noche',
+    author: 'Mateo R.',
+    body: 'Alguien dejó un libro abierto bajo el farol\ny cada lector le inventó un final distinto.'
+  },
+  {
+    title: 'Silencio compartido',
+    author: 'Valentina G.',
+    body: 'Conversar con el silencio también es escribir\ncon la tinta invisible de la memoria.'
+  },
+  {
+    title: 'Semilla de verso',
+    author: 'Anónimo',
+    body: 'Entre las piedras de la ciudad\nsiempre florece una palabra inesperada.'
+  }
+];
+
 /* Experimental branching tree data (4 levels) */
 const TREE_LEVELS = [
   [
@@ -195,7 +277,9 @@ const state = {
   stanzaView: 'list', // 'list' | 'tree'
   stanzaTreeOrder: [],
   draggedStanzaIndex: null,
-  treePath: []
+  treePath: [],
+  communityPoems: [],
+  communityExpanded: false
 };
 
 // DOM References
@@ -242,8 +326,19 @@ const els = {
   btnTreeBack: document.getElementById('btn-tree-back'),
   btnTreeReset: document.getElementById('btn-tree-reset'),
   btnCopyTree: document.getElementById('btn-copy-tree'),
+  treeAudioGrid: document.getElementById('tree-audio-grid'),
+  communityForm: document.getElementById('community-form'),
+  poemTitleInput: document.getElementById('poem-title-input'),
+  poemAuthorInput: document.getElementById('poem-author-input'),
+  poemAnonCheckbox: document.getElementById('poem-anon-checkbox'),
+  poemBodyInput: document.getElementById('poem-body-input'),
+  communityCountBadge: document.getElementById('community-count-badge'),
+  communityList: document.getElementById('community-list'),
+  communityMoreWrap: document.getElementById('community-more-wrap'),
+  btnCommunityToggle: document.getElementById('btn-community-toggle'),
   authorsGrid: document.getElementById('authors-grid'),
   youtubeGrid: document.getElementById('youtube-grid'),
+  teamGrid: document.getElementById('team-grid'),
   toast: document.getElementById('toast')
 };
 
@@ -498,10 +593,11 @@ function setViewMode(mode) {
    Poem 2: El otro lado del espejo (Audio + Stanzas)
    ========================================================================== */
 
-function renderPoem2Audios() {
-  els.audioGrid.innerHTML = '';
+function renderAudioGrid(container, items) {
+  if (!container) return;
+  container.innerHTML = '';
 
-  POEM2_AUDIOS.forEach((audioItem) => {
+  items.forEach((audioItem) => {
     const card = document.createElement('article');
     card.className = 'audio-card';
 
@@ -538,8 +634,12 @@ function renderPoem2Audios() {
     audioEl.addEventListener('pause', () => card.classList.remove('is-playing'));
     audioEl.addEventListener('ended', () => card.classList.remove('is-playing'));
 
-    els.audioGrid.appendChild(card);
+    container.appendChild(card);
   });
+}
+
+function renderPoem2Audios() {
+  renderAudioGrid(els.audioGrid, POEM2_AUDIOS);
 }
 
 function getStanzaById(id) {
@@ -817,6 +917,104 @@ function renderReferences() {
 }
 
 /* ==========================================================================
+   Poemas de la comunidad (Máximo 5 visibles + Ver más)
+   ========================================================================== */
+
+function loadCommunityPoems() {
+  try {
+    const saved = localStorage.getItem(COMMUNITY_STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        state.communityPoems = parsed;
+        return;
+      }
+    }
+  } catch {
+    // Ignore storage errors and fall back to defaults
+  }
+  state.communityPoems = [...DEFAULT_COMMUNITY_POEMS];
+}
+
+function saveCommunityPoems() {
+  try {
+    localStorage.setItem(COMMUNITY_STORAGE_KEY, JSON.stringify(state.communityPoems));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function renderCommunityPoems() {
+  const total = state.communityPoems.length;
+  const maxVisible = 5;
+  const visibleItems = state.communityExpanded
+    ? state.communityPoems
+    : state.communityPoems.slice(0, maxVisible);
+
+  els.communityCountBadge.textContent = `${total} ${total === 1 ? 'poema' : 'poemas'}`;
+  els.communityList.innerHTML = '';
+
+  visibleItems.forEach((item) => {
+    const card = document.createElement('article');
+    card.className = 'community-card';
+
+    const top = document.createElement('div');
+    top.className = 'community-card-top';
+
+    const titleEl = document.createElement('h4');
+    titleEl.className = 'community-card-title';
+    titleEl.textContent = item.title || 'Sin título';
+
+    const authorEl = document.createElement('span');
+    authorEl.className = 'community-card-author';
+    authorEl.textContent = `Por ${item.author || 'Anónimo'}`;
+
+    const bodyEl = document.createElement('p');
+    bodyEl.className = 'community-card-body';
+    bodyEl.textContent = item.body;
+
+    top.appendChild(titleEl);
+    top.appendChild(authorEl);
+    card.appendChild(top);
+    card.appendChild(bodyEl);
+    els.communityList.appendChild(card);
+  });
+
+  if (total > maxVisible) {
+    els.communityMoreWrap.hidden = false;
+    const remaining = total - maxVisible;
+    els.btnCommunityToggle.textContent = state.communityExpanded
+      ? 'Ver menos'
+      : `Ver más (${remaining} más)`;
+  } else {
+    els.communityMoreWrap.hidden = true;
+  }
+}
+
+/* ==========================================================================
+   Autores de la página (Universidad Distrital)
+   ========================================================================== */
+
+function renderTeamAuthors() {
+  if (!els.teamGrid) return;
+  els.teamGrid.innerHTML = '';
+
+  TEAM_AUTHORS.forEach((member) => {
+    const card = document.createElement('article');
+    card.className = 'team-card';
+    card.innerHTML = `
+      <img class="team-photo" src="${member.image}" alt="${member.name}" loading="lazy" />
+      <div class="team-body">
+        <h3 class="team-name">${member.name}</h3>
+        <p class="team-role">${member.role}</p>
+        <p class="team-uni">${member.university}</p>
+      </div>
+    `;
+    els.teamGrid.appendChild(card);
+  });
+}
+
+/* ==========================================================================
    Init
    ========================================================================== */
 
@@ -829,7 +1027,11 @@ function init() {
   renderPoem2Audios();
   renderPoem2Stanzas();
   renderTree();
+  renderAudioGrid(els.treeAudioGrid, TREE_AUDIOS);
+  loadCommunityPoems();
+  renderCommunityPoems();
   renderReferences();
+  renderTeamAuthors();
 
   // Poem 1 controls
   els.btnShuffle.addEventListener('click', () => {
@@ -935,6 +1137,38 @@ function init() {
     } catch {
       showToast('No se pudo copiar automáticamente.');
     }
+  });
+
+  // Community poems controls
+  els.poemAnonCheckbox.addEventListener('change', () => {
+    const isAnon = els.poemAnonCheckbox.checked;
+    els.poemAuthorInput.disabled = isAnon;
+    if (isAnon) {
+      els.poemAuthorInput.value = '';
+    }
+  });
+
+  els.communityForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const body = els.poemBodyInput.value.trim();
+    if (!body) return;
+
+    const title = els.poemTitleInput.value.trim() || 'Sin título';
+    const isAnon = els.poemAnonCheckbox.checked;
+    const author = isAnon ? 'Anónimo' : (els.poemAuthorInput.value.trim() || 'Anónimo');
+
+    state.communityPoems.unshift({ title, author, body });
+    saveCommunityPoems();
+    renderCommunityPoems();
+
+    els.communityForm.reset();
+    els.poemAuthorInput.disabled = false;
+    showToast('Tu poema fue publicado en la comunidad.');
+  });
+
+  els.btnCommunityToggle.addEventListener('click', () => {
+    state.communityExpanded = !state.communityExpanded;
+    renderCommunityPoems();
   });
 }
 

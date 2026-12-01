@@ -130,19 +130,25 @@ const TEAM_AUTHORS = [
     name: 'Eduim Mora',
     role: 'Estudiante de Humanidades y Lengua Castellana',
     university: 'Universidad Distrital Francisco José de Caldas',
-    image: 'assets/team/eduim-mora.jpg'
+    image: 'assets/team/eduim-mora.jpg',
+    photoPosition: '42% 62%',
+    photoScale: 1.22
   },
   {
     name: 'Esteban Páez',
     role: 'Estudiante de Humanidades y Lengua Castellana',
     university: 'Universidad Distrital Francisco José de Caldas',
-    image: 'assets/team/esteban-paez.jpg'
+    image: 'assets/team/esteban-paez.jpg',
+    photoPosition: 'center 20%',
+    photoScale: 1
   },
   {
     name: 'Melany Franco',
     role: 'Estudiante de Humanidades y Lengua Castellana',
     university: 'Universidad Distrital Francisco José de Caldas',
-    image: 'assets/team/melany-franco.jpg'
+    image: 'assets/team/melany-franco.jpg',
+    photoPosition: 'center 20%',
+    photoScale: 1
   }
 ];
 
@@ -1002,8 +1008,19 @@ function renderTeamAuthors() {
   TEAM_AUTHORS.forEach((member) => {
     const card = document.createElement('article');
     card.className = 'team-card';
+    const scaleStyle = member.photoScale && member.photoScale !== 1
+      ? `transform: scale(${member.photoScale}); transform-origin: ${member.photoPosition || 'center'};`
+      : '';
     card.innerHTML = `
-      <img class="team-photo" src="${member.image}" alt="${member.name}" loading="lazy" />
+      <div class="team-photo-wrap">
+        <img
+          class="team-photo"
+          src="${member.image}"
+          alt="${member.name}"
+          loading="lazy"
+          style="object-position: ${member.photoPosition || 'center 20%'}; ${scaleStyle}"
+        />
+      </div>
       <div class="team-body">
         <h3 class="team-name">${member.name}</h3>
         <p class="team-role">${member.role}</p>

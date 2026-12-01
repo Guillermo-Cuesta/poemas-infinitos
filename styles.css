@@ -1843,12 +1843,19 @@ body {
   transform: translateY(-2px);
 }
 
-.team-photo {
+.team-photo-wrap {
   width: 100%;
   aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.team-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center 20%;
-  border-bottom: 1px solid var(--border-subtle);
 }
 
 .team-body {
